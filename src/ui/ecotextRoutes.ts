@@ -30,7 +30,14 @@ const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{\{(\w
 export function ecotextRoutes(ctx: Ctx): Record<string, Handler> {
   const cfg = () => ctx.config().ecotext;
   const json = (fn: (req: http.IncomingMessage, url: URL) => Promise<unknown>): Handler => async (req, res, url) => {
-    try { ctx.sendJson(res, 200, await fn(req, url)); } catch (e) { ctx.sendJson(res, 400, { error: (e as Error).message }); }
+    try { ctx.sendJson(res, 200, await fn(req, url)); } catch (e) {
+      // AICallError (AI SDK) : message vide, l'erreur réelle est dans responseBody
+      const body = (e instanceof Error && (e as any).responseBody) ? String((e as any).responseBody) : "";
+      const msg = (e instanceof Error) ? (e.message || body || String(e)) : String(e ?? "erreur inconnue");
+      const detail = "";
+      console.error(`❌ [ecotext] ${req.method} ${new URL(req.url ?? "/", "http://x").pathname} :`, e);
+      ctx.sendJson(res, 400, { error: msg + detail });
+    }
   };
   // titres des items existants par type (templates de omekaForms), en cache vocabCacheTtl ms
   let vocabCache: { at: number; data: Promise<Vocab> } | null = null;
@@ -93,7 +100,7 @@ export function ecotextRoutes(ctx: Ctx): Record<string, Handler> {
         description: formatSections(cfg().stages, sections), en_cours: sections[st.id] ?? "", max: String(cfg().suggestMaxWords),
       });
       console.log(`🧠 Agent : ecoSuggestAgent (${st.label})`);
-      const { text, usage } = await askAgent(ecoSuggestAgent, { model, source, prompt });
+      const { text, usage } = await askAgent(ecoSuggestAgent, { model, source, prompt, temperature: 0.4 });
       return { text: cleanSuggestion(text), prompt, model: agentModelId("eco-suggest-agent", model), cost: usageOf(source, "eco-suggest-agent", model, usage, "ecotexte") };
     }),
 
@@ -169,7 +176,7 @@ export function ecotextRoutes(ctx: Ctx): Record<string, Handler> {
       const prompt = fill(agentText("eco-model-agent", "prompt", ECO_MODEL_PROMPT), { description, existants: formatExisting(v, description), max: String(cfg().maxElements) });
       console.log("🧠 Agent : ecoModelAgent");
       const started = Date.now();
-      const { object, usage } = await askAgent(ecoModelAgent, { model, source, prompt, schema: EcoModelSchema });
+      const { object, usage } = await askAgent(ecoModelAgent, { model, source, prompt, schema: EcoModelSchema, temperature: 0.2 });
       if (!object) throw new Error("Réponse du modèle illisible");
       const powerTypes = ctx.config().omekaForms.powerTypes.map(t => ({ id: t.id, sequence: t.sequence }));
       const result = completeModel(object, v, powerTypes);

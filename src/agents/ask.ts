@@ -10,12 +10,14 @@ type Message = { role: "user"; content: string | ({ type: "text"; text: string }
 
 export async function askAgent<S extends z.ZodTypeAny | undefined = undefined>(
   agent: Agent<any, any, any>,
-  o: { model: string; source: string; prompt: string | Message[]; schema?: S },
+  o: { model: string; source: string; prompt: string | Message[]; schema?: S; temperature?: number },
 ): Promise<{ object: S extends z.ZodTypeAny ? z.infer<S> : undefined; text: string; usage: any }> {
   const requestContext = new RequestContext();
   requestContext.set("model", o.model);
+  // temperature explicite : évite les valeurs par défaut élevées qui produisent des sorties chaotiques
+  if (o.temperature !== undefined) requestContext.set("temperature", o.temperature);
   const messages = typeof o.prompt === "string" ? [{ role: "user" as const, content: o.prompt }] : o.prompt;
-  const res: any = await agent.generate(messages as any, { requestContext, ...(o.schema ? { structuredOutput: { schema: o.schema } } : {}) } as any);
+  const res: any = await agent.generate(messages as any, { requestContext, ...(o.schema ? { structuredOutput: { schema: o.schema } } : {}), ...(o.temperature !== undefined ? { temperature: o.temperature } : {}) } as any);
   const usage = res.totalUsage ?? res.usage;
   // modèle réellement utilisé : celui choisi pour l'agent dans l'onglet Workflow, sinon celui de l'appel
   recordUsage(o.source, agentModelId(agent.id, o.model), usage);

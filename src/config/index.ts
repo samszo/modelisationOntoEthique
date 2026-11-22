@@ -15,7 +15,7 @@ export const defaultWorkflowConfig = {
   models: {
     provider: "https://albert.api.etalab.gouv.fr/v1",
     analytics: "openai/gpt-oss-120b",
-    fast: "mistralai/Ministral-3-8B-Instruct-2512",
+    fast: "ministral-3-8b-instruct-2512",
   },
 
   // Zotero
@@ -68,7 +68,7 @@ export const defaultWorkflowConfig = {
     // par modèle : paramètres actifs (milliards), prix de référence du marché (€ par million de tokens)
     models: [
       { model: "openai/gpt-oss-120b", activeParamsB: 5.1, inputPricePerM: 0.15, outputPricePerM: 0.6 },
-      { model: "mistralai/Ministral-3-8B-Instruct-2512", activeParamsB: 8, inputPricePerM: 0.1, outputPricePerM: 0.1 },
+      { model: "ministral-3-8b-instruct-2512", activeParamsB: 8, inputPricePerM: 0.1, outputPricePerM: 0.1 },
       { model: "mistralai/Mistral-Small-3.2-24B-Instruct-2506", activeParamsB: 24, inputPricePerM: 0.1, outputPricePerM: 0.3 },
       { model: "BAAI/bge-m3", activeParamsB: 0.57, inputPricePerM: 0.01, outputPricePerM: 0 },
     ],

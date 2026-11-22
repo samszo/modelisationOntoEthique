@@ -5,6 +5,17 @@
 // Utilisé par la page de chaque application (ontoethique.html…).
 
 const CSS = `
+/* panneau de paramétrage rapide des agents */
+.wf-cfg { margin-bottom: 20px; }
+.wf-cfg-title { font-size: 14px; font-weight: 650; color: var(--muted); margin: 0 0 10px; letter-spacing: .02em; text-transform: uppercase; }
+.wf-cfg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-bottom: 10px; }
+.wf-cfg-card { text-align: left; font: inherit; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; padding: 10px 12px; cursor: pointer; transition: box-shadow .12s; }
+.wf-cfg-card:hover { box-shadow: 0 0 0 2px var(--c); }
+.wf-cfg-card.active { background: color-mix(in srgb, var(--c) 12%, var(--bg)); box-shadow: 0 0 0 2px var(--c); }
+.wf-cfg-card-name { font-size: 13.5px; font-weight: 650; display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.wf-cfg-card-role { font-size: 12px; color: var(--muted); margin-bottom: 5px; line-height: 1.35; }
+.wf-cfg-card-model { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--code-bg,#f0eee8); border-radius: 4px; padding: 2px 6px; display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wf-cfg-badge { font-size: 11px; color: var(--accent); font-weight: 600; margin-left: auto; }
 .wf-models { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
 .wf-models code { font-size: 12px; }
 .wf-flow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 4px 2px 10px; }
@@ -117,6 +128,22 @@ export async function workflowDiagram(container, options = {}) {
     return { agents, other, total: addCost(agents, other) };
   };
 
+  // panneau de paramétrage rapide : toutes les agents en cartes cliquables (modèle + statut)
+  function agentPanel() {
+    const agents = Object.values(data.agents);
+    return h("div", { className: "wf-cfg" },
+      h("p", { className: "wf-cfg-title", textContent: `Agents (${agents.length}) — cliquer pour modifier modèle et prompt` }),
+      h("div", { className: "wf-cfg-grid" },
+        ...agents.map(a => {
+          const c = color(a.id);
+          return h("button", { type: "button", className: `wf-cfg-card${selected === a.id ? " active" : ""}`, style: `--c:${c}`, onclick: () => open(a.id), title: a.role },
+            h("div", { className: "wf-cfg-card-name" }, h("span", { textContent: a.name }), a.modified ? h("span", { className: "wf-cfg-badge", textContent: "modifié" }) : null),
+            h("div", { className: "wf-cfg-card-role", textContent: a.role }),
+            h("code", { className: "wf-cfg-card-model", textContent: a.modelId }));
+        })),
+      selected ? editor(selected) : null);
+  }
+
   function step(s) {
     return h("div", { className: "wf-step" },
       h("h4", { textContent: s.label }), h("div", { className: "wf-id", textContent: s.id }),
@@ -141,6 +168,7 @@ export async function workflowDiagram(container, options = {}) {
     const t = totalCost(), cur = data.costs.currency;
     const runsBasis = Math.max(data.other.runs, ...Object.values(data.agents).filter(a => a.inWorkflow).map(a => a.usage.runs));
     container.replaceChildren(...[
+      agentPanel(),
       h("p", { className: "wf-models" }, "Modèles par défaut : ", ...Object.entries(data.models).flatMap(([role, m], i) => [i ? " · " : "", `${role} `, h("code", { textContent: m })]),
         ` — textes et modèles modifiés enregistrés dans ${data.configFile}.`),
       h("div", { className: "wf-total" },
@@ -148,8 +176,7 @@ export async function workflowDiagram(container, options = {}) {
         h("span", { textContent: `${fmtWh(t.total.wh)} · ${fmtCo2(t.total.co2)}` }),
         h("span", { className: "wf-help", textContent: `agents ${fmtEur(t.agents.eur, cur)}${t.other.eur ? `, autres traitements (extraction, vectorisation…) ${fmtEur(t.other.eur, cur)}` : ""} · ${runsBasis ? `d'après les ${runsBasis} dernière(s) exécution(s)` : "estimation par défaut (aucune exécution connue)"}${t.total.known ? "" : " · tarif par défaut pour un modèle absent de la table des coûts"}` })),
       flow,
-      data.outside.length ? h("div", { className: "wf-lane" }, h("h3", { textContent: "Hors du workflow : actions de l'interface et autres traitements" }), h("div", { className: "wf-row" }, data.outside.map(step))) : null,
-      selected ? editor(selected) : null].filter(Boolean));
+      data.outside.length ? h("div", { className: "wf-lane" }, h("h3", { textContent: "Hors du workflow : actions de l'interface et autres traitements" }), h("div", { className: "wf-row" }, data.outside.map(step))) : null].filter(Boolean));
   }
 
   function open(id) {
