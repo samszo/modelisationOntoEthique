@@ -22,10 +22,13 @@ const albert = /albert\.api\.etalab\.gouv\.fr/.test(provider);
 // la clé Albert n'est jamais envoyée à un autre serveur
 if (!albert) delete process.env.ALBERT_API_KEY;
 
-// serveur local : un grand modèle dense peut mettre plus de 5 minutes avant de répondre (délai par défaut de fetch)
+// serveur local : un grand modèle dense peut mettre plus de 5 minutes avant de répondre (délai par défaut de fetch) ;
+// au-delà de BENCH_LOCAL_TIMEOUT_MIN (20 min par défaut), la génération est considérée comme partie en boucle :
+// la connexion est coupée (Ollama abandonne la génération) et l'appel compte comme un échec
 if (!albert) {
   const { Agent, setGlobalDispatcher } = require("undici");
-  setGlobalDispatcher(new Agent({ headersTimeout: 0, bodyTimeout: 0 }));
+  const timeout = Number(process.env.BENCH_LOCAL_TIMEOUT_MIN || 20) * 60_000;
+  setGlobalDispatcher(new Agent({ headersTimeout: timeout, bodyTimeout: timeout }));
 }
 
 // configurations propres au banc : fournisseur et modèle, aucune surcharge d'agent (textes par défaut)
