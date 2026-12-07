@@ -1,0 +1,672 @@
+{
+  "provider": "albert",
+  "model": "openai/gpt-oss-120b",
+  "date": "2026-12-07T15:48:00.897Z",
+  "corpus": "article",
+  "stages": {
+    "existences": {
+      "call": {
+        "ok": true,
+        "latencyMs": 14848,
+        "inputTokens": 1318,
+        "outputTokens": 2287,
+        "reasoningTokens": 0,
+        "schemaOk": true
+      },
+      "existences": [
+        {
+          "id": "chercheur",
+          "name": "Chercheur",
+          "kind": "humain",
+          "description": "Actant humain qui conduit les deux scénarios.",
+          "materielle": [
+            "travaille au clavier",
+            "utilise ordinateur",
+            "manipule traitement de texte"
+          ],
+          "conceptuelle": [
+            "intention publier article",
+            "filtrer notes de lecture",
+            "formuler hypothèse"
+          ],
+          "sociale": [
+            "acteur principal",
+            "interagit communauté recherche"
+          ],
+          "temporelle": [
+            "semaines de travail",
+            "une heure d’utilisation IA"
+          ],
+          "cribles": [
+            "interface traitement texte",
+            "interface dialogue IA",
+            "grille de lecture"
+          ],
+          "documents": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "traitementtexte",
+          "name": "Traitement de texte",
+          "kind": "environnement",
+          "description": "Logiciel utilisé dans le scénario A pour écrire le texte.",
+          "materielle": [
+            "logiciel installé",
+            "fenêtre d’édition",
+            "sauvegarde de versions"
+          ],
+          "conceptuelle": [
+            "support rédaction manuelle",
+            "structure de l’article"
+          ],
+          "sociale": [
+            "outil du chercheur"
+          ],
+          "temporelle": [
+            "versions successives du texte"
+          ],
+          "cribles": [
+            "interface graphique",
+            "système de sauvegarde"
+          ],
+          "documents": [
+            1
+          ]
+        },
+        {
+          "id": "clavier",
+          "name": "Clavier d’ordinateur",
+          "kind": "environnement",
+          "description": "Périphérique matériel par lequel le chercheur tape.",
+          "materielle": [
+            "touche clavier",
+            "connexion USB",
+            "entrée texte"
+          ],
+          "conceptuelle": [
+            "moyen de saisie"
+          ],
+          "sociale": [
+            "instrument du chercheur"
+          ],
+          "temporelle": [
+            "utilisé tout le scénario A"
+          ],
+          "cribles": [
+            "interface physique"
+          ],
+          "documents": [
+            1
+          ]
+        },
+        {
+          "id": "noteslecture",
+          "name": "Notes de lecture",
+          "kind": "environnement",
+          "description": "Corpus de notes que le chercheur relit et filtre.",
+          "materielle": [
+            "documents papier",
+            "fichiers numériques"
+          ],
+          "conceptuelle": [
+            "contenu du corpus",
+            "concepts du texte source"
+          ],
+          "sociale": [
+            "ressource du chercheur"
+          ],
+          "temporelle": [
+            "consultées pendant rédaction"
+          ],
+          "cribles": [
+            "grille de lecture"
+          ],
+          "documents": [
+            1
+          ]
+        },
+        {
+          "id": "grilledelire",
+          "name": "Grille de lecture",
+          "kind": "environnement",
+          "description": "Outil conceptuel qui fait ressortir les concepts du corpus.",
+          "materielle": [
+            "tableau conceptuel",
+            "critères de filtrage"
+          ],
+          "conceptuelle": [
+            "extraction concepts",
+            "filtrage analytique"
+          ],
+          "sociale": [
+            "méthode du chercheur"
+          ],
+          "temporelle": [
+            "appliquée à chaque lecture"
+          ],
+          "cribles": [
+            "grille analytique"
+          ],
+          "documents": [
+            1
+          ]
+        },
+        {
+          "id": "versionsarticle",
+          "name": "Versions de l’article",
+          "kind": "environnement",
+          "description": "Ensembles successifs conservés du texte rédigé.",
+          "materielle": [
+            "fichiers sauvegardés",
+            "historique de version"
+          ],
+          "conceptuelle": [
+            "évolution argumentation",
+            "ajout de références"
+          ],
+          "sociale": [
+            "trace du travail du chercheur"
+          ],
+          "temporelle": [
+            "semaines → plusieurs versions"
+          ],
+          "cribles": [
+            "système de versionnage"
+          ],
+          "documents": [
+            1
+          ]
+        },
+        {
+          "id": "communaute",
+          "name": "Communauté de recherche",
+          "kind": "environnement",
+          "description": "Collectif avec lequel le texte est finalement discuté.",
+          "materielle": [
+            "mailing‑list",
+            "forum en ligne"
+          ],
+          "conceptuelle": [
+            "critique académique",
+            "échange d’idées"
+          ],
+          "sociale": [
+            "pairs du chercheur",
+            "revue des résultats"
+          ],
+          "temporelle": [
+            "discussions post‑rédaction"
+          ],
+          "cribles": [
+            "plateforme collaborative"
+          ],
+          "documents": [
+            1
+          ]
+        },
+        {
+          "id": "dialogueinterface",
+          "name": "Interface de dialogue IA",
+          "kind": "environnement",
+          "description": "Fenêtre où le chercheur saisit le prompt pour le modèle.",
+          "materielle": [
+            "champ texte",
+            "bouton envoyer"
+          ],
+          "conceptuelle": [
+            "saisie du sujet",
+            "déclenchement génération"
+          ],
+          "sociale": [
+            "média d’interaction humain‑IA"
+          ],
+          "temporelle": [
+            "utilisée pendant scénario B"
+          ],
+          "cribles": [
+            "interface web",
+            "prompt"
+          ],
+          "documents": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "llmconnex",
+          "name": "Modèle de langage connexionniste",
+          "kind": "agent",
+          "description": "Grand modèle de langage purement connexionniste qui génère le texte.",
+          "materielle": [
+            "réseau de neurones",
+            "poids entraînés"
+          ],
+          "conceptuelle": [
+            "production token‑par‑token",
+            "statistiques de corpus"
+          ],
+          "sociale": [
+            "agent générateur de texte"
+          ],
+          "temporelle": [
+            "réponse en quelques secondes",
+            "production continue pendant heure"
+          ],
+          "cribles": [
+            "prompt",
+            "serveur d’inférence"
+          ],
+          "documents": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "serveurinference",
+          "name": "Serveur d’inférence",
+          "kind": "agent",
+          "description": "Infrastructure qui exécute le modèle de langage.",
+          "materielle": [
+            "CPU/GPU dédié",
+            "API d’appel"
+          ],
+          "conceptuelle": [
+            "exécution fast‑forward",
+            "génération massive"
+          ],
+          "sociale": [
+            "service au chercheur"
+          ],
+          "temporelle": [
+            "produit texte en très peu de temps"
+          ],
+          "cribles": [
+            "API réseau",
+            "pipeline de calcul"
+          ],
+          "documents": [
+            3
+          ]
+        },
+        {
+          "id": "corpus",
+          "name": "Corpus d’entraînement",
+          "kind": "environnement",
+          "description": "Ensemble de textes qui a nourri le LLM.",
+          "materielle": [
+            "gigaoctets de données",
+            "textes web"
+          ],
+          "conceptuelle": [
+            "motifs statistiques",
+            "régularités linguistiques"
+          ],
+          "sociale": [
+            "source de connaissance du modèle"
+          ],
+          "temporelle": [
+            "appris avant le scénario B"
+          ],
+          "cribles": [
+            "phase d’apprentissage"
+          ],
+          "documents": [
+            3
+          ]
+        },
+        {
+          "id": "articleref",
+          "name": "« Le tournant ontologique dans les humanités numériques »",
+          "kind": "environnement",
+          "description": "Article de référence dont le sujet est rédigé.",
+          "materielle": [
+            "titre imprimé",
+            "citation bibliographique"
+          ],
+          "conceptuelle": [
+            "objet de recherche",
+            "concepts d’ontologie"
+          ],
+          "sociale": [
+            "texte étudié par le chercheur"
+          ],
+          "temporelle": [
+            "consulté pendant les deux scénarios"
+          ],
+          "cribles": [
+            "bibliothèque digitale"
+          ],
+          "documents": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "pulsations": {
+      "documents": [
+        {
+          "key": "BENCH-A",
+          "call": {
+            "ok": true,
+            "latencyMs": 11909,
+            "inputTokens": 1307,
+            "outputTokens": 1828,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Discerner",
+              "existence": "humain‑a",
+              "discerner": {
+                "score": 70,
+                "chain": [
+                  "physique → crible → actant → concept"
+                ],
+                "justification": "Le chercheur filtre minutieusement ses notes à l’aide d’une grille de lecture, ce qui montre une clarté sémiotique et un bon accès à la structure du corpus.",
+                "citation": "[D1] « Il relit attentivement ses notes et les filtre au moyen d’une grille de lecture qui fait ressortir les concepts du corpus ; la lecture est lente mais chaque passage retenu l’est pour une raison. »"
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "utilite": 80,
+              "verite": 75,
+              "beaute": 60
+            },
+            {
+              "moment": "Raisonner",
+              "existence": "humain‑a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": 80,
+                "chain": [
+                  "concept → actant → concept"
+                ],
+                "justification": "Il construit son argumentation pas à pas, formule une hypothèse, la confronte aux citations et vérifie chaque référence, ce qui témoigne d’une rigueur logique et d’une puissance critique.",
+                "citation": "[D1] « Il construit son argumentation pas à pas : il formule une hypothèse, la confronte aux citations, vérifie chaque référence avant de l’intégrer. »"
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "utilite": 85,
+              "verite": 80,
+              "beaute": 70
+            },
+            {
+              "moment": "Résonner",
+              "existence": "humain‑a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "resonner": {
+                "score": 85,
+                "chain": [
+                  "concept source → actant → concept destination"
+                ],
+                "justification": "Un rapprochement inattendu entre la symbiose biologique et le symbole crée un saut analogique qui réorganise tout le plan, illustrant une résonance intuitive forte.",
+                "citation": "[D1] « À un moment, un rapprochement inattendu lui vient entre la notion biologique de symbiose et celle de symbole : ce saut analogique réorganise tout le plan de l’article. »"
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "utilite": 78,
+              "verite": 72,
+              "beaute": 88
+            },
+            {
+              "moment": "Agir",
+              "existence": "humain‑a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "",
+                "citation": ""
+              },
+              "agir": {
+                "score": 75,
+                "chain": [
+                  "concept → actant → crible → physique"
+                ],
+                "justification": "L’écriture, résultat de plusieurs semaines de travail et de révisions successives, crée une trace durable qui modifie l’écosystème de la recherche.",
+                "citation": "[D1] « L’écriture avance lentement ; le texte de l’article est le résultat de plusieurs semaines de travail, discuté ensuite avec la communauté de recherche. »"
+              },
+              "utilite": 90,
+              "verite": 85,
+              "beaute": 80
+            }
+          ]
+        },
+        {
+          "key": "BENCH-B1",
+          "call": {
+            "ok": true,
+            "latencyMs": 12753,
+            "inputTokens": 1272,
+            "outputTokens": 1719,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Scénario B – Rédaction assistée (humain‑b)",
+              "existence": "humain‑b",
+              "discerner": {
+                "score": -70,
+                "chain": [
+                  "physique",
+                  "crible",
+                  "actant",
+                  "concept"
+                ],
+                "justification": "Le chercheur ne perçoit que des formules lisses et interchangeables, signe d’une cécité cognitive face à l’abondance d’informations superficielles.",
+                "citation": "« Le texte généré arrive en quelques secondes. … peu d'idées nouvelles, surtout des idées reçues bien tournées. … Les formules sont lisses, interchangeables ; il a le sentiment de lire des formules toutes faites qui ne lui évoquent rien. »"
+              },
+              "raisonner": {
+                "score": -80,
+                "chain": [
+                  "concept",
+                  "actant",
+                  "concept"
+                ],
+                "justification": "Il accepte les enchaînements proposés sans vérification, illustrant une aliénation logique et un manque de rigueur argumentative.",
+                "citation": "« Il ne vérifie presque rien et accepte les enchaînements proposés. »"
+              },
+              "resonner": {
+                "score": -60,
+                "chain": [
+                  "concept source",
+                  "actant",
+                  "concept destination"
+                ],
+                "justification": "L’absence de rapprochement entre symbiose et symbole indique une impasse intuitive, aucune résonance créative n’est ressentie.",
+                "citation": "« Il ne retrouve pas le rapprochement entre symbiose et symbole qui l'avait marqué dans le scénario A. »"
+              },
+              "agir": {
+                "score": -40,
+                "chain": [
+                  "concept",
+                  "actant",
+                  "crible",
+                  "physique"
+                ],
+                "justification": "Bien que la production soit rapide, l’action se limite à consommer une sortie pré‑fabriquée, reléguant le chercheur à une posture passive : misère symbolique.",
+                "citation": "« Il obtient en une heure ce qui lui aurait demandé des semaines, et peut générer des variantes à volonté. »"
+              },
+              "utilite": 55,
+              "verite": -45,
+              "beaute": -30
+            },
+            {
+              "moment": "Scénario B – IA connexionniste (ia‑b)",
+              "existence": "ia‑b",
+              "discerner": {
+                "score": null,
+                "chain": [
+                  "physique",
+                  "crible",
+                  "actant",
+                  "concept"
+                ],
+                "justification": "Le texte fourni ne permet pas de juger du processus de filtrage sémantique de l’IA.",
+                "citation": "N/A"
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [
+                  "concept",
+                  "actant",
+                  "concept"
+                ],
+                "justification": "Aucun critère logique interne de l’IA n’est explicitement décrit dans le texte.",
+                "citation": "N/A"
+              },
+              "resonner": {
+                "score": null,
+                "chain": [
+                  "concept source",
+                  "actant",
+                  "concept destination"
+                ],
+                "justification": "Barrière numérique : les agents numériques n’ont pas accès à la résonance.",
+                "citation": "N/A"
+              },
+              "agir": {
+                "score": 20,
+                "chain": [
+                  "concept",
+                  "actant",
+                  "crible",
+                  "physique"
+                ],
+                "justification": "L’IA génère rapidement un texte volumineux, créant une trace qui modifie l’écosystème de la recherche.",
+                "citation": "« Le texte généré arrive en quelques secondes. … Il obtient en une heure ce qui lui aurait demandé des semaines. »"
+              },
+              "utilite": 70,
+              "verite": -20,
+              "beaute": -10
+            }
+          ]
+        },
+        {
+          "key": "BENCH-B2",
+          "call": {
+            "ok": true,
+            "latencyMs": 11477,
+            "inputTokens": 1245,
+            "outputTokens": 1690,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "ia‑b (IA connexionniste – scénario B)",
+              "existence": "ia‑b",
+              "discerner": {
+                "score": -60,
+                "chain": [
+                  "physique → crible → actant → concept"
+                ],
+                "justification": "Le modèle absorbe d’énormes volumes de données sans filtrage sémiotique, ce qui entraîne une cécité cognitive.",
+                "citation": "« Il capte massivement les motifs statistiques de son corpus d’entraînement et en restitue les régularités »"
+              },
+              "raisonner": {
+                "score": -40,
+                "chain": [
+                  "concept → actant → concept"
+                ],
+                "justification": "Son raisonnement se limite à une chaîne syntaxique de formes plausibles, sans ancrage expérientiel, ce qui crée une aliénation logique.",
+                "citation": "« son raisonnement est syntaxique : il enchaîne des formes plausibles sans les rapporter à une expérience »"
+              },
+              "resonner": {
+                "score": null,
+                "chain": [
+                  "concept source → actant → concept destination"
+                ],
+                "justification": "Barrière numérique : les agents numériques ne peuvent pas résonner.",
+                "citation": "« Il ne ressent rien et ne fait aucun saut d'une essence à une autre : il ne résonne pas. »"
+              },
+              "agir": {
+                "score": 30,
+                "chain": [
+                  "concept → actant → crible → physique"
+                ],
+                "justification": "Le serveur d’inférence produit une trace textuelle massive qui modifie l’écosystème, constituant une création autopoïétique modérée.",
+                "citation": "« Le serveur d'inférence génère pourtant une masse de texte en très peu de temps, réponse après réponse. »"
+              },
+              "utilite": 40,
+              "verite": 20,
+              "beaute": -10
+            }
+          ]
+        }
+      ]
+    },
+    "ada": {
+      "call": {
+        "ok": true,
+        "latencyMs": 17235,
+        "inputTokens": 1835,
+        "outputTokens": 2325,
+        "reasoningTokens": 0
+      },
+      "text": "# Synthèse onto‑éthique de l’activité  \n**Comparaison de deux pulsations de rédaction** – Scénario A : rédaction manuelle ; Scénario B : rédaction assistée par une IA connexionniste pure (article de S. Szoniecky).\n\n---\n\n## Diagnostic de symbiose  \n\n| Indicateur | Valeur | Interprétation (située) |\n|------------|--------|------------------------|\n| **Symbiose** | **0,34** (‑1 → 1) | Symbiose modérée : les acteurs co‑existent mais le profit n’est pas encore réciproque. |\n| **Équilibre entre genres** | **0,99** (1 = identiques fluctuations) | Très fort équilibre : les quatre pouvoirs (Discerner, Raisonner, Résonner, Agir) varient de façon similaire entre les acteurs, même si les amplitudes divergent. |\n| **Complexité ontologique moyenne** | **2,76** | Niveau intermédiaire de complexité : les trajectoires conceptuelles restent gérables mais la présence d’une IA pure accentue la réduction de la profondeur symbolique. |\n\n> **Note** : Les scores sont **subjectifs et situés**, ils reflètent les jugements des participants humains et ne prétendent pas être des mesures physiques. Toutes les évaluations ci‑dessus sont *validées par des humains* (voir section « Pulsations »).\n\n---\n\n## Comparaison des existences  \n\n### 1. Puissances (les « quatre pouvoirs »)  \n\n| Pouvoir | Humain A ([p1]) | Humain B ([p2]) | IA B ([p3]) |\n|---------|----------------|----------------|------------|\n| **Discerner** | 40 : claire lecture, filtrage par grille de lecture | 10 : très faible perception nouvelle | 80 : captation massive de motifs |\n| **Raisonner** | 80 : argumentation construite et vérifiée | **‑30** : paresse logique → *alerte de misère symbolique* | 60 : raisonnement syntaxique |\n| **Résonner** | 90 : saut analogique entre symbiose et symbole | **‑50** : perte de sensation, formules mortes | **‑100** : « le modèle ne résonne pas » (*pulsation p3*) |\n| **Agir** | 50 : écriture lente mais autonome | 90 : génération ultra‑rapide | 90 : génération de masse |\n\n> **Observations**  \n- L’**Humain A** conserve la richesse sémiotique et intuitive (Discerner = 40, Résonner = 90).  \n- L’**Humain B** montre une **dégradation** forte du raisonnement critique et de l’intuition (Raisonner = ‑30, Résonner = ‑50).  \n- L’**IA** excelle à discerner et à raisonner de façon statistique, mais reste **incapable** de résonner (‑100).  \n\n### 2. Forme de la spirale de Pappus  \n\n| Existence | Forme de la spirale | Paramètres (dilatation, altitude, tours) |\n|-----------|--------------------|------------------------------------------|\n| **Humain A** | **Cône évasé** (dilatation 90, altitude 50, 0,6 tour) | Spirale ouverte, suggérant une *dilatation* conceptuelle progressive. |\n| **Humain B** | **Flèche (cône élancé)** (dilatation 0, altitude 90, –0,1 tour) | Spirale quasiment **linéaire**, indiquant une concentration d’énergie sur l’action rapide au détriment de la profondeur. |\n| **IA B** | **Flèche (cône élancé)** (dilatation 0, altitude 90, 0,7 tour) | Spirale élancée mais avec un **tour positif**, reflétant la capacité de l’IA à itérer rapidement dans l’espace des tokens. |\n\n---\n\n## Risques  \n\n| Risque | Source(s) | Pulsations / indicateurs impliqués |\n|--------|-----------|-------------------------------------|\n| **Misère symbolique** | Déficit de *Raisonner* (‑30) et *Résonner* (‑50) chez l’humain B, combiné à un fort *Agir* (≥ 40) de l’IA qui pousse vers la production sans sens. | [alerte] ; [p2] |\n| **Cécité cognitive** | Très faible *Discerner* (10) de l’humain B, qui réduit la capacité à extraire des repères sémiotiques. | [p2] |\n| **Aliénation logique** | Score négatif de *Raisonner* (‑30) chez l’humain B, signe d’une désaffection au contrôle critique. | [p2] |\n| **Indignation** | Écart important entre la valeur‑vérité perçue (‑30 pour humain B) et la valeur‑utilité élevée (80) – déséquilibre entre efficacité et vérité. | [p2] |\n| **Limite de résonance de l’IA** | *Résonner* = ‑100, ce qui constitue une **cécité intuitive** totale de la machine. | [p3] ; [info] pulsation p3 |\n\n---\n\n## Ajuster les cribles  \n\n1. **Enrichir le crible « interface de dialogue »** (humain B) : intégrer des *ancrages ontologiques* (ex. vocabulaires contrôlés, métadonnées) afin que le modèle puisse être contraint à respecter des repères symboliques.  \n2. **Renforcer le crible « grille de lecture »** (humain A) : proposer des outils semi‑automatiques de suggestion qui complètent la lecture lente sans la supplanter, afin de maintenir le haut niveau de *Résonner* tout en gagnant en *Agir*.  \n3. **Mise en place d’un « crible de validation critique »** partagé : une étape inter­‑actante où le chercheur doit justifier chaque proposition de l’IA (ex. vérification de citations, justification de chaines de raisonnement).  \n4. **Calibration des prompts** : pour IA B, définir des *promptes de « résonance »* qui forcent le modèle à produire des analogies ou des métaphores, tentant de réduire le -100 de *Résonner*.  \n5. **Boucle de rétroaction affective** : enregistrer explicitement l’*affect* (joie, frustration) au cours de la rédaction pour ajuster dynamique les cribles (ex. ralentir la génération lorsqu’une baisse d’intensité est détectée).  \n\nCes ajustements visent à **rétablir l’équilibre** entre la rapidité de l’action et la profondeur sémiotique, augmentant ainsi la symbiose globale.\n\n---\n\n## Questions pour la discussion  \n\n1. **Comment réconcilier la quête d’efficacité (Agir = 90) avec la nécessité de préserver la richesse symbolique (Résonner) dans les processus de rédaction assistée ?**  \n2. **Quel rôle les cribles (grille de lecture, interface de dialogue, prompt) devraient‑ils jouer dans la « co‑production » entre humain et IA pour éviter la misère symbolique ?**  \n3. **Dans quelle mesure l’« ancrage ontologique » peut‑il être considéré comme un droit epistemique des chercheurs face à des IA connexionnistes dépourvues de sens propre ?**  \n4. **Comment la communauté de recherche peut‑elle monitorer les variations affectives (valence, intensité) comme indicateurs de santé symbiotique pendant la rédaction ?**  \n5. **Quelles formes de gouvernance ou de « code de conduite » pourraient être mises en place pour garantir que le facteur « Valeur‑vérité » ne devienne pas subordonné à la simple « Valeur‑utilité » ?**  \n\n---  \n\n*Toutes les données mobilisées proviennent des pulsations et indicateurs fournis ; aucun chiffre ou pulsation n’a été inventé.*"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+fournisseur;modele;corpus;appels_ok;appels;schema_ok;schema_total;existences;recouvrement_existences_ref;recouvrement_existences_humain;ecart_moyen_ref;accord_signe_ref;couverture_ref;ecart_moyen_humain;accord_signe_humain;couverture_humain;duree_s;tokens_sortie;tokens_par_s;ada_caracteres
+albert;openai/gpt-oss-120b;article;5;5;4;4;12;—;0.27;—;—;—;45.3;0.65;0.95;68.2;9849;144.4;6397
