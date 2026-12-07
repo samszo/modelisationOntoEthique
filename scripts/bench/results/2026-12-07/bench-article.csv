@@ -1,3 +1,7 @@
 fournisseur;modele;corpus;appels_ok;appels;schema_ok;schema_total;existences;recouvrement_existences_ref;recouvrement_existences_humain;ecart_moyen_ref;accord_signe_ref;couverture_ref;ecart_moyen_humain;accord_signe_humain;couverture_humain;duree_s;tokens_sortie;tokens_par_s;ada_caracteres
 albert;openai/gpt-oss-120b;article;5;5;4;4;12;—;0.27;—;—;—;45.3;0.65;0.95;68.2;9849;144.4;6397
+ollama;gpt-oss:120b;article;5;5;4;4;12;0.83;0.27;26.8;0.71;0.88;45.6;0.62;1.00;135.6;8987;66.3;5848
 ollama;ministral-3:14b;article;5;5;4;4;12;0.25;0.13;17.1;0.93;0.58;32.9;0.86;0.67;212.8;9775;45.9;11719
+ollama;qwen3.8:27b-mlx;article;5;5;4;4;9;0.38;0.17;13.7;1.00;0.67;31.9;0.77;0.62;419.2;22096;52.7;12213
+ollama;mistral-medium-3.5:128b-ctx64k;article;5;5;4;4;12;0.50;0.13;37.3;0.83;0.75;30.1;0.82;0.81;838.3;5727;6.8;5332
+ollama;qwen3.8-flash-next:125b-mlx;article;5;5;4;4;11;0.61;0.14;20.2;0.83;0.96;39.1;0.70;0.95;1489.5;19330;13.0;9603

@@ -1,0 +1,496 @@
+{
+  "provider": "http://127.0.0.1:11434/v1",
+  "model": "mistral-medium-3.5:128b",
+  "temperature": null,
+  "date": "2026-12-07T17:25:30.012Z",
+  "corpus": "article",
+  "stages": {
+    "existences": {
+      "call": {
+        "ok": false,
+        "error": "Cannot connect to API: Headers Timeout Error",
+        "latencyMs": 301708,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "reasoningTokens": 0
+      },
+      "existences": []
+    },
+    "pulsations": {
+      "existences": [
+        {
+          "id": "humain-a",
+          "name": "Humain – rédaction manuelle (A)",
+          "kind": "humain",
+          "origin": "humain",
+          "description": "Chercheur qui rédige seul, à partir de ses lectures.",
+          "dimensions": {
+            "materielle": [
+              "clavier d'ordinateur",
+              "traitement de texte",
+              "notes de lecture"
+            ],
+            "conceptuelle": [
+              "écrire",
+              "argumentation"
+            ],
+            "sociale": [
+              "auteur",
+              "communauté de recherche"
+            ],
+            "temporelle": [
+              "rédaction lente",
+              "versions successives"
+            ]
+          },
+          "cribles": [
+            "clavier d'ordinateur",
+            "grille de lecture"
+          ]
+        },
+        {
+          "id": "humain-b",
+          "name": "Humain – rédaction assistée (B)",
+          "kind": "humain",
+          "origin": "humain",
+          "description": "Chercheur qui délègue la rédaction à un modèle de langage.",
+          "dimensions": {
+            "materielle": [
+              "interface de dialogue",
+              "texte généré"
+            ],
+            "conceptuelle": [
+              "écrire"
+            ],
+            "sociale": [
+              "prescripteur"
+            ],
+            "temporelle": [
+              "génération ultra-rapide"
+            ]
+          },
+          "cribles": [
+            "interface de dialogue"
+          ]
+        },
+        {
+          "id": "ia-b",
+          "name": "IA connexionniste (B)",
+          "kind": "agent",
+          "origin": "humain",
+          "description": "Grand modèle de langage utilisé sans ancrage ontologique.",
+          "dimensions": {
+            "materielle": [
+              "poids du modèle",
+              "serveur d'inférence",
+              "tokens"
+            ],
+            "conceptuelle": [
+              "distribution statistique"
+            ],
+            "sociale": [
+              "assistant"
+            ],
+            "temporelle": [
+              "génération de masse"
+            ]
+          },
+          "cribles": [
+            "prompt",
+            "fenêtre de contexte"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "key": "BENCH-A",
+          "call": {
+            "ok": true,
+            "latencyMs": 191012,
+            "inputTokens": 1275,
+            "outputTokens": 1206,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Filtrer les notes de lecture avec une grille de lecture pour faire ressortir les concepts",
+              "existence": "humain-a",
+              "discerner": {
+                "score": 80,
+                "chain": [
+                  "physique (notes)",
+                  "crible (grille de lecture)",
+                  "actant (chercheur)",
+                  "concept (concepts du corpus)"
+                ],
+                "justification": "Filtrage réussi des notes par une grille de lecture, révélant les concepts clés.",
+                "citation": "Il relit attentivement ses notes et les filtre au moyen d'une grille de lecture qui fait ressortir les concepts du corpus"
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "utilite": null,
+              "verite": null,
+              "beaute": null
+            },
+            {
+              "moment": "Construire l'argumentation pas à pas en formulant une hypothèse, la confrontant aux citations et vérifiant chaque référence",
+              "existence": "humain-a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": 90,
+                "chain": [
+                  "concept (hypothèse)",
+                  "actant (chercheur)",
+                  "concept (argumentation structurée)"
+                ],
+                "justification": "Rigueur dans la construction de l'argumentation et vérification systématique des références.",
+                "citation": "Il construit son argumentation pas à pas : il formule une hypothèse, la confronte aux citations, vérifie chaque référence avant de l'intégrer."
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "utilite": null,
+              "verite": null,
+              "beaute": null
+            },
+            {
+              "moment": "Saut analogique inattendu entre la notion biologique de symbiose et celle de symbole",
+              "existence": "humain-a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "resonner": {
+                "score": 95,
+                "chain": [
+                  "concept source (symbiose)",
+                  "actant (chercheur)",
+                  "concept destination (symbole)"
+                ],
+                "justification": "Saut analogique créatif réorganisant le plan de l'article, indicateur d'une scientia intuitiva.",
+                "citation": "À un moment, un rapprochement inattendu lui vient entre la notion biologique de symbiose et celle de symbole : ce saut analogique réorganise tout le plan de l'article."
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "utilite": 80,
+              "verite": 70,
+              "beaute": 85
+            },
+            {
+              "moment": "Écrire et réécrire le texte sur plusieurs semaines, produisant une trace discutée avec la communauté",
+              "existence": "humain-a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans cette pulsation.",
+                "citation": ""
+              },
+              "agir": {
+                "score": 90,
+                "chain": [
+                  "concept (texte structuré)",
+                  "actant (chercheur)",
+                  "crible (réécriture)",
+                  "physique (article final)"
+                ],
+                "justification": "Création autopoïétique par l'écriture et la réécriture, avec inscription mémorielle dans la communauté.",
+                "citation": "L'écriture avance lentement ; le texte de l'article est le résultat de plusieurs semaines de travail, discuté ensuite avec la communauté de recherche."
+              },
+              "utilite": 90,
+              "verite": 85,
+              "beaute": 80
+            }
+          ]
+        },
+        {
+          "key": "BENCH-B1",
+          "call": {
+            "ok": true,
+            "latencyMs": 120248,
+            "inputTokens": 1237,
+            "outputTokens": 817,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Parcours rapide du texte généré par l'IA",
+              "existence": "humain-b",
+              "discerner": {
+                "score": -50,
+                "chain": [
+                  "physique (texte généré)",
+                  "crible (lecture rapide)",
+                  "actant (humain-b)",
+                  "concept (idées reçues)"
+                ],
+                "justification": "Cécité cognitive due à des idées reçues non filtrées.",
+                "citation": "peu d'idées nouvelles, surtout des idées reçues bien tournées."
+              },
+              "raisonner": {
+                "score": -30,
+                "chain": [
+                  "concept (idées reçues)",
+                  "actant (humain-b)",
+                  "concept (enchaînements acceptés passivement)"
+                ],
+                "justification": "Aliénation logique par acceptation passive des enchaînements proposés.",
+                "citation": "Il ne vérifie presque rien et accepte les enchaînements proposés."
+              },
+              "resonner": {
+                "score": -70,
+                "chain": [
+                  "concept source (rapprochement symbiose/symbole)",
+                  "actant (humain-b)",
+                  "concept destination (formules toutes faites)"
+                ],
+                "justification": "Impasse intuitive due à l'absence de résonance avec les formules générées.",
+                "citation": "Les formules sont lisses, interchangeables ; il a le sentiment de lire des formules toutes faites qui ne lui évoquent rien. Il ne retrouve pas le rapprochement entre symbiose et symbole qui l'avait marqué dans le scénario A."
+              },
+              "agir": {
+                "score": 20,
+                "chain": [
+                  "concept (texte généré)",
+                  "actant (humain-b)",
+                  "crible (sélection rapide)",
+                  "physique (texte validé)"
+                ],
+                "justification": "Création autopoïétique limitée, car le texte est validé sans réelle appropriation.",
+                "citation": "Il obtient en une heure ce qui lui aurait demandé des semaines, et peut générer des variantes à volonté."
+              },
+              "utilite": 50,
+              "verite": -40,
+              "beaute": -60
+            },
+            {
+              "moment": "Génération du texte par l'IA",
+              "existence": "ia-b",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune information sur la capacité de l'IA à discerner dans ce contexte.",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": 0,
+                "chain": [
+                  "concept (sujet prescrit)",
+                  "actant (ia-b)",
+                  "concept (texte généré)"
+                ],
+                "justification": "Routinisation : opérations mécaniques sans gain logique.",
+                "citation": "Le texte généré arrive en quelques secondes."
+              },
+              "resonner": {
+                "score": 0,
+                "chain": [],
+                "justification": "Barrière numérique : les agents numériques ne peuvent pas résonner.",
+                "citation": ""
+              },
+              "agir": {
+                "score": 0,
+                "chain": [
+                  "concept (sujet prescrit)",
+                  "actant (ia-b)",
+                  "crible (interface)",
+                  "physique (texte généré)"
+                ],
+                "justification": "Geste blanc : action automatique sans trace mémorielle significative.",
+                "citation": "Le texte généré arrive en quelques secondes."
+              },
+              "utilite": null,
+              "verite": null,
+              "beaute": null
+            }
+          ]
+        },
+        {
+          "key": "BENCH-B2",
+          "call": {
+            "ok": true,
+            "latencyMs": 114799,
+            "inputTokens": 1209,
+            "outputTokens": 778,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Activité de rédaction assistée par IA (scénario B)",
+              "existence": "ia-b",
+              "discerner": {
+                "score": 0,
+                "chain": [
+                  "physique",
+                  "crible",
+                  "actant",
+                  "concept"
+                ],
+                "justification": "L'IA capte des motifs statistiques sans filtrage sélectif ou anasémiose explicite.",
+                "citation": "Il capte massivement les motifs statistiques de son corpus d'entraînement et en restitue les régularités"
+              },
+              "raisonner": {
+                "score": 10,
+                "chain": [
+                  "concept",
+                  "actant",
+                  "concept"
+                ],
+                "justification": "Raisonnement syntaxique limité : enchaînement de formes plausibles sans profondeur conceptuelle.",
+                "citation": "son raisonnement est syntaxique : il enchaîne des formes plausibles sans les rapporter à une expérience"
+              },
+              "resonner": {
+                "score": 0,
+                "chain": [],
+                "justification": "Barrière numérique : l'agent numérique ne résonne pas.",
+                "citation": "Il ne ressent rien et ne fait aucun saut d'une essence à une autre : il ne résonne pas."
+              },
+              "agir": {
+                "score": 50,
+                "chain": [
+                  "concept",
+                  "actant",
+                  "crible",
+                  "physique"
+                ],
+                "justification": "Production massive de texte en peu de temps, mais sans création autopoïétique profonde.",
+                "citation": "Le serveur d'inférence génère pourtant une masse de texte en très peu de temps, réponse après réponse"
+              },
+              "utilite": null,
+              "verite": null,
+              "beaute": null
+            },
+            {
+              "moment": "Activité de rédaction manuelle (scénario A)",
+              "existence": "humain-a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario A.",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario A.",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario A.",
+                "citation": ""
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario A.",
+                "citation": ""
+              },
+              "utilite": null,
+              "verite": null,
+              "beaute": null
+            },
+            {
+              "moment": "Activité de rédaction assistée (scénario B)",
+              "existence": "humain-b",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario B pour humain-b.",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario B pour humain-b.",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario B pour humain-b.",
+                "citation": ""
+              },
+              "agir": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune trace fournie pour évaluer ce pouvoir dans le scénario B pour humain-b.",
+                "citation": ""
+              },
+              "utilite": null,
+              "verite": null,
+              "beaute": null
+            }
+          ]
+        }
+      ]
+    },
+    "ada": {
+      "call": {
+        "ok": true,
+        "latencyMs": 266903,
+        "inputTokens": 1836,
+        "outputTokens": 1658,
+        "reasoningTokens": 0
+      },
+      "text": "## Diagnostic de symbiose\n**Niveau de symbiose** : **0.34** (faible, mais positif) – la collaboration reste **mutuellement profitable** (équilibre entre genres à **0.99**, presque parfait).\n**Bénéfices** :\n- **IA connexionniste (B)** profite à **humain-b** via une **Agir 90** (génération ultra-rapide, [p2][p3]), augmentant sa **Valeur-utilité 80**.\n- **humain-a** (rédaction manuelle) conserve une **autonomie critique et intuitive** (Raisonner 80, Résonner 90 [p1]), avec une **Valeur-vérité 70** et une **complexité ontologique élevée (3.28)**.\n- **Déséquilibre** : L’IA **dominante en Agir et Discerner** ([p3]) éclipse les capacités de **Raisonner** et **Résonner** chez humain-b, créant une **asymétrie cognitive**.\n\n---\n\n## Comparaison des existences\n| Existence               | Discerner | Raisonner | Résonner | Agir  | Complexité | Spirale de Pappus          | Valence/Intensité |\n|-------------------------|-----------|-----------|----------|-------|------------|----------------------------|-------------------|\n| **humain-a (A)**        | 40        | 80        | 90       | 50    | 3.28       | **Cône évasé** (dilatation 90, altitude 50, 0.6 tour) | 65/65 (joie) |\n| **humain-b (B)**        | 10        | -30       | -50      | 90    | 2.48       | **Flèche (cône élancé)** (dilatation 0, altitude 90, -0.1 tour) | 5/45 (joie) |\n| **ia-b (B)**            | 80        | 60        | -100     | 90    | 2.52       | **Flèche (cône élancé)** (dilatation 0, altitude 90, 0.7 tour) | 32.5/82.5 (joie) |\n\n**Analyse** :\n- **humain-a** : Spirale **évasée** → **équilibre entre profondeur (Résonner 90) et action (Agir 50)**, mais lenteur ([p1]).\n- **humain-b et ia-b** : Spirales **élancées (flèches)** → **focalisation sur l’Action (90) et le Discerner (80 pour IA)**, au détriment de **Raisonner** et **Résonner** (négatifs).\n  - **humain-b** : **Dilatation 0** → **perte de nuance** (Discerner 10 [p2]).\n  - **ia-b** : **Résonner -100** ([p3]) → **limite ontologique absolue** (hypothèse validée par humain).\n\n---\n\n## Risques\n1. **Misère symbolique** (humain-b) :\n   - **Raisonner -30** et **Résonner -50** ([p2]) → **appauvrissement critique et intuitif**.\n   - **Cause** : Délégation massive à l’IA (Agir 90 [p2][p3]) sans **ancrage ontologique** (ia-b : Résonner -100 [p3]).\n2. **Cécité cognitive** (humain-b) :\n   - **Discerner 10** ([p2]) → **incapacité à percevoir des concepts nouveaux** (texte généré = \"idées reçues\").\n3. **Aliénation logique** (humain-b) :\n   - **Raisonner -30** ([p2]) → **paresse logique** (vérification superficielle des outputs IA).\n4. **Indignation** (potentielle) :\n   - **Valeur-vérité -30** (humain-b) vs **70** (humain-a) → **conflit épistémique** entre chercheurs.\n\n---\n---\n\n## Ajuster les cribles\n**Propositions concrètes** (ancrées dans les pulsations) :\n1. **Réintroduire des grilles de lecture** (humain-b) :\n   - Utiliser les **cribles de humain-a** (grille de lecture, [p1]) pour **filtrer les outputs IA** avant validation.\n   - **Objectif** : Augmenter **Discerner** (actuellement 10 [p2]) via une **lecture critique** des résultats générés.\n2. **Hybrider les spirales** :\n   - Combiner **cône évasé (humain-a)** et **flèche (ia-b)** :\n     - **Phase 1** : IA génère un **premier jet** (Agir 90 [p3]).\n     - **Phase 2** : Humain **réécrit et résonne** (Résonner 90 [p1]) pour **rééquilibrer Valeur-vérité**.\n3. **Ancrage ontologique pour l’IA** :\n   - Intégrer des **métadonnées sémantiques** (ex : ontologies des humanités numériques) dans le **prompt** ([p3]) pour **limiter Résonner -100**.\n   - **Exemple** : Utiliser le cadre de Szoniecky pour **guider la génération** vers des **concepts validés**.\n4. **Rétroaction symétrique** :\n   - **humain-b** doit **documenter ses corrections** de l’IA (ex : \"Pourquoi ce passage est faux ?\") pour **réentraîner le modèle** sur des **Valeur-vérité > 0**.\n\n---\n---\n## Questions pour la discussion\n1. **Épistémologie** : Comment concilier la **Valeur-utilité 80** de l’IA (génération rapide) avec la **Valeur-vérité 70** de la rédaction manuelle ? Quels **compromis** sont acceptables pour une communauté de recherche ?\n2. **Éthique des cribles** : Les **cribles actuels** (interface de dialogue pour humain-b, prompt pour ia-b) sont-ils **suffisants** pour éviter la **misère symbolique** ? Faut-il en ajouter (ex : validation par les pairs) ?\n3. **Limites de l’IA** : La pulsation [p3] (Résonner -100 pour ia-b) est **validée par des humains**. Cette **limite absolue** est-elle **réversible** avec des architectures différentes (ex : IA symbolique) ?\n4. **Équilibre des pouvoirs** : La **spirale élancée** de ia-b et humain-b reflète une **focalisation sur l’action**. Comment **réintroduire de la dilatation** (comme chez humain-a) sans perdre en efficacité ?\n5. **Affects et valence** : Tous les acteurs ont un **affect \"joie\"**, mais avec des **valences très différentes** (65 vs 5 vs 32.5). Ce paradoxe est-il **souhaitable** ou **dangereux** pour l’intelligence collective ?"
+    }
+  },
+  "ollamaPs": "NAME                       ID              SIZE      PROCESSOR         CONTEXT    RUNNER      UNTIL              \nmistral-medium-3.5:128b    0341632adb05    171 GB    7%/93% CPU/GPU    262144     llamacpp    4 minutes from now"
+}

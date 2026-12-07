@@ -1,4 +1,8 @@
 {
-  "A": "ollama:ministral-3:14b",
-  "B": "albert:openai/gpt-oss-120b"
+  "A": "ollama:gpt-oss:120b",
+  "B": "ollama:qwen3.8:27b-mlx",
+  "C": "ollama:mistral-medium-3.5:128b-ctx64k",
+  "D": "albert:openai/gpt-oss-120b",
+  "E": "ollama:qwen3.8-flash-next:125b-mlx",
+  "F": "ollama:ministral-3:14b"
 }

@@ -1,3 +1,7 @@
 fournisseur;modele;corpus;appels_ok;appels;schema_ok;schema_total;existences;recouvrement_existences_ref;recouvrement_existences_humain;ecart_moyen_ref;accord_signe_ref;couverture_ref;ecart_moyen_humain;accord_signe_humain;couverture_humain;duree_s;tokens_sortie;tokens_par_s;ada_caracteres
 albert;openai/gpt-oss-120b;zotero-wrr3n6cs;9;9;9;9;12;—;—;—;—;—;—;—;—;151.4;21351;141.0;0
 ollama;gpt-oss:120b;zotero-wrr3n6cs;9;9;9;9;1;0.15;—;24.8;0.85;0.33;—;—;—;350.0;19015;54.3;0
+ollama;ministral-3:14b;zotero-wrr3n6cs;9;9;9;9;14;0.15;—;41.4;0.73;0.56;—;—;—;569.4;21528;37.8;0
+ollama;qwen3.8:27b-mlx;zotero-wrr3n6cs;9;9;9;9;12;0.25;—;25.7;0.81;0.46;—;—;—;1170.6;53086;45.4;0
+ollama;mistral-medium-3.5:128b-ctx64k;zotero-wrr3n6cs;9;9;9;9;12;0.42;—;34.3;0.69;0.56;—;—;—;3057.4;14600;4.8;0
+ollama;qwen3.8-flash-next:125b-mlx;zotero-wrr3n6cs;9;9;9;9;12;0.42;—;20.3;0.91;0.42;—;—;—;1964.2;57742;29.4;0
