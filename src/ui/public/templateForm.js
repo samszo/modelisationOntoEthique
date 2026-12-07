@@ -68,7 +68,8 @@ function valueEditor(field, ctx, onRemove, initial) {
           const r = await ctx.api("/api/ontoethique/form/item", { method: "POST", body: { template: tpl, values: { "dcterms:title": [{ type: "literal", value: title }] }, ...(ctx.eco ? { eco: ctx.eco } : {}) } });
           sel.replaceChildren(h("option", { value: r.id, textContent: `${r.title} (${r.id})` })); sel.value = String(r.id);
           create.style.display = "none";
-          ctx.toast(`${r.created ? "Élément créé" : "Élément existant repris"} : ${r.title} (${r.id}), lié à l'enregistrement`);
+          const key = targets.find(x => x.templateId === tpl)?.key, placed = r.created ? await placeNew(ctx.api, { eco: ctx.eco, id: r.id, key, near: ctx.near }) : "";
+          ctx.toast(`${r.created ? "Élément créé" : "Élément existant repris"} : ${r.title} (${r.id})${placed ? `, ${placed}` : ""}, lié à l'enregistrement`);
         } catch (e) { ctx.toast("Création : " + e.message); }
         finally { make.disabled = false; }
       };
@@ -108,6 +109,19 @@ function valueEditor(field, ctx, onRemove, initial) {
     ann ? h("div", { className: "tf-ann" }, h("div", { className: "help", textContent: "Temporalité de cette relation" }), ann.el) : null].filter(Boolean));
   box._read = () => { const v = read(); if (v && ann) { const a = ann.read(); if (Object.keys(a).length) v.annotation = a; } return v; };
   return box;
+}
+
+// élément nouvellement créé, rendu visible dans l'espace de l'écosystème (EcoSpace) selon son type : concept ajouté à
+// l'espace, actant ou physique sur l'hexagone libre le plus proche de near (élément modifié, sinon l'origine) ;
+// personne et agent apparaissent par le lien de leur actant, crible, pouvoir et pulsation par leurs liens et leur
+// écosystème ; sans espace (ou autre type), rien ; renvoie un texte pour le message, ou ""
+export async function placeNew(api, { eco, id, key, near }) {
+  if (!eco || !["concept", "actant", "physique"].includes(key)) return "";
+  try {
+    const s = await api("/api/ecospace/place", { method: "POST", body: { eco, item: id, near: near ?? { q: 0, r: 0 } } });
+    const p = s.placements?.find(x => x.item === id);
+    return key === "concept" ? "ajouté à l'espace" : p ? `placé en (${p.q}, ${p.r}, ${p.s})` : "placé";
+  } catch (e) { return /Espace inexistant/.test(e.message) ? "" : `non placé : ${e.message}`; }
 }
 
 // templates qu'un champ d'item lié peut créer : ceux de son resource_query (resource_template_id), sinon tous ceux des
@@ -166,11 +180,11 @@ function powerControls(form, ctx, initial = {}) {
 }
 
 // formulaire d'un template dessiné dans box ; values : valeurs existantes ; onSubmit(values) enregistre
-export async function templateForm(box, { api, toast, templateId, values = {}, submitLabel = "Enregistrer", onSubmit, eco = null }) {
+export async function templateForm(box, { api, toast, templateId, values = {}, submitLabel = "Enregistrer", onSubmit, eco = null, near = null }) {
   if (!document.getElementById("tf-css")) document.head.append(h("style", { id: "tf-css", textContent: CSS }));
   box.replaceChildren(h("p", { className: "muted", textContent: "Chargement du modèle…" }));
   const form = await api(`/api/ontoethique/form?template=${templateId}`);
-  const c = { api, toast, templateId, templates: form.templates, eco };
+  const c = { api, toast, templateId, templates: form.templates, eco, near };
   // champs gérés ailleurs (positions : dialogue « position » d'EcoSpace ; journal de génération) : non affichés,
   // conservés par le serveur à l'enregistrement
   const skip = new Set([...(form.managed ?? []), ...(form.power ? [form.power.intensity.term, form.power.typeTerm] : [])]);

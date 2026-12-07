@@ -399,7 +399,7 @@
 </dialog>
 
 <!-- modification -->
-<dialog id="dlg-edit">
+<dialog id="dlg-edit" class="wide">
   <div class="toolbar"><h2 id="edit-title" style="margin:0">Modifier</h2><div class="spacer"></div><button class="btn small" onclick="this.closest('dialog').close()">Fermer</button></div>
   <div id="edit-form"></div>
 </dialog>
@@ -426,6 +426,7 @@ import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer
 import { templateForm } from "/templateForm.js";
 import { openEcoText } from "/ecotext.js";
 import { renderPipeline } from "/pipelineJournal.js";
+import { openItemAssist } from "/itemAssist.js";
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...children) => {
@@ -2839,16 +2840,12 @@ async function edit(t) {
   closeMenu();
   const dlg = $("#dlg-edit");
   $("#edit-title").textContent = `Modifier : ${t.title}`;
-  $("#edit-form").replaceChildren(el("p", { className: "muted", textContent: "Chargement…" }));
   dlg.showModal();
-  try {
-    const item = await api(`/api/econetwork/item?id=${t.item}`);
-    await templateForm($("#edit-form"), { api, toast, templateId: item.templateId, values: item.values, eco: state.eco, submitLabel: "Enregistrer dans Omeka S", onSubmit: async values => {
-      dlg.close();
-      await withBusy(`Modifier « ${t.title} »`, async () => { await api("/api/econetwork/item", { method: "POST", body: { id: t.item, values } }); await loadSpace(); });
-      toast("Élément enregistré");
-    } });
-  } catch (e) { $("#edit-form").replaceChildren(el("p", { className: "ko", textContent: e.message })); }
+  // assistant : analyse de l'item au regard du modèle onto-éthique et propositions à cocher ; formulaire à la main
+  // accessible depuis l'assistant
+  const h0 = t.hex ?? (t.q != null ? t : null);
+  openItemAssist($("#edit-form"), { api, toast, item: t.item, title: t.title, eco: state.eco, templateForm, near: h0 ? { q: h0.q, r: h0.r } : null,
+    onSaved: async () => { dlg.close(); await loadSpace(); } });
 }
 
 // suppression : élément placé → retrait de l'espace (l'item reste élément de l'écosystème), de l'écosystème, ou

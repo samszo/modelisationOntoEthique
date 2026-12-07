@@ -4,6 +4,7 @@
 import { EXISTENCES_INSTRUCTIONS, EXISTENCES_PROMPT } from "../agents/existencesAgent";
 import { AFFECTS_INSTRUCTIONS, AFFECTS_PROMPT } from "../agents/affectsAgent";
 import { ADA_INSTRUCTIONS, ADA_PROMPT } from "../agents/adaAgent";
+import { ITEM_ASSIST_INSTRUCTIONS, ITEM_ASSIST_PROMPT } from "../agents/itemAssistAgent";
 import { ECO_MODEL_INSTRUCTIONS, ECO_MODEL_PROMPT, ECO_SUGGEST_INSTRUCTIONS, ECO_SUGGEST_PROMPT } from "../agents/ecoTextAgent";
 
 export type ModelRole = "analytique" | "rapide" | "vision";
@@ -51,6 +52,11 @@ export const AGENTS: Record<string, AgentInfo> = {
     instructions: ECO_MODEL_INSTRUCTIONS, prompt: ECO_MODEL_PROMPT,
     promptHelp: "Variables : {{description}} (rubriques de la saisie guidée), {{existants}} (titres d'items existants par type), {{max}} (éléments par type).",
     note: "Appelé par EcoSpace (étape 1.1, « Nouvel écosystème depuis un texte », bouton Analyser). La réponse suit un schéma (écosystème, actants avec personnes et agents, physiques, concepts, cribles, pouvoirs et leurs maillons, pulsations et flux) ; elle est rapprochée des items existants puis relue dans un aperçu modifiable avant la création." },
+  "item-assist-agent": { id: "item-assist-agent", usageTag: "(itemAssistAgent)", estimate: { inputTokens: 3500, outputTokens: 900, callsPerRun: 1 },
+    name: "Assistant de modélisation", role: "analyse un item de l'écosystème au regard du modèle onto-éthique et propose des modifications de ses valeurs", model: "analytique",
+    instructions: ITEM_ASSIST_INSTRUCTIONS, prompt: ITEM_ASSIST_PROMPT,
+    promptHelp: "Variables : {{element}} (type, titre, valeurs actuelles), {{champs}} (propriétés du modèle et types acceptés), {{sequences}} (maillons par type de pouvoir), {{contexte}} (éléments de l'écosystème, items qui le désignent), {{max}} (propositions).",
+    note: "Appelé par la fenêtre de modification d'EcoSpace et d'EcoNetwork. Les instructions résument le modèle onto-éthique de l'article « Du texte au diagramme » (dimensions, pulsations, cribles, quatre pouvoirs, grille d'intensité). La réponse suit un schéma (diagnostic ; propositions : propriété, action, valeur, valeur visée, type d'élément, maillon, justification), converti en valeurs du formulaire ; l'utilisateur choisit celles à appliquer." },
   "eco-suggest-agent": { id: "eco-suggest-agent", usageTag: "(ecoSuggestAgent)", estimate: { inputTokens: 1200, outputTokens: 120, callsPerRun: 6 },
     name: "Assistant de description", role: "propose la suite d'une rubrique pendant la saisie guidée d'un écosystème", model: "rapide",
     instructions: ECO_SUGGEST_INSTRUCTIONS, prompt: ECO_SUGGEST_PROMPT,
@@ -71,6 +77,7 @@ export const DIAGRAMS: Record<"ontoethique", WorkflowDiagram> = {
     ],
     outside: [
       { id: "synthesis", label: "Nouvelle synthèse", description: "Onglet Synthèse : synthèse rédigée à partir de la matrice corrigée et validée par les humains", agents: ["ada-agent"] },
+      { id: "item-assist", label: "Assistant de modification", description: "EcoSpace, EcoNetwork : analyse d'un item au regard du modèle onto-éthique, propositions de modifications à accepter ou non", agents: ["item-assist-agent"] },
       { id: "ecotext", label: "Écosystème depuis un texte", description: "EcoSpace : saisie guidée par rubriques (suite proposée), modélisation onto-éthique du texte, aperçu modifiable, création de l'écosystème et de son espace", agents: ["eco-suggest-agent", "eco-model-agent"] },
     ],
   },

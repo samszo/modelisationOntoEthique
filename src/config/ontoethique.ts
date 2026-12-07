@@ -319,6 +319,11 @@ export const defaultOntoEthiqueConfig = {
   // suite proposée par l'agent eco-suggest-agent (au plus suggestMaxWords mots) ; l'agent eco-model-agent transforme
   // la description en modélisation (au plus maxElements éléments par type), relue dans un aperçu modifiable avant la
   // création dans Omeka S et dans l'espace ; vocabCacheTtl : durée (ms) du cache des titres existants
+  // assistant de la fenêtre de modification d'un item (EcoSpace, EcoNetwork) : l'agent item-assist-agent analyse l'item
+  // au regard du modèle onto-éthique et propose au plus maxProposals modifications ; contexte : maxContext titres
+  // d'éléments de l'écosystème par type, maxOptions valeurs possibles par liste (custom vocab)
+  itemAssist: { maxProposals: 8, maxContext: 40, maxOptions: 40 },
+
   ecotext: {
     suggestMaxWords: 60, maxElements: 30, vocabCacheTtl: 600000, minChars: 2, maxSuggestions: 12,
     // journal de la génération conservé dans l'item de l'écosystème : une valeur de property par étape (saisie de chaque

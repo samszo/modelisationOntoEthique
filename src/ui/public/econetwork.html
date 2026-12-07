@@ -185,7 +185,7 @@
 </dialog>
 
 <!-- modification -->
-<dialog id="dlg-edit">
+<dialog id="dlg-edit" class="wide">
   <div class="toolbar"><h2 id="edit-title" style="margin:0">Modifier</h2><div class="spacer"></div><button class="btn small" onclick="this.closest('dialog').close()">Fermer</button></div>
   <div id="edit-form"></div>
 </dialog>
@@ -205,6 +205,7 @@
 <script type="module">
 import { templateForm } from "/templateForm.js";
 import { renderPipeline } from "/pipelineJournal.js";
+import { openItemAssist } from "/itemAssist.js";
 
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...children) => {
@@ -613,13 +614,9 @@ async function edit(d) {
   const dlg = $("#dlg-edit");
   $("#edit-title").textContent = `Modifier : ${d.title}`;
   dlg.showModal();
-  try {
-    const item = await api(`/api/econetwork/item?id=${d.id}`);
-    await templateForm($("#edit-form"), { api, toast, templateId: item.templateId, values: item.values, eco: state.eco, submitLabel: "Enregistrer dans Omeka S", onSubmit: async values => {
-      await api("/api/econetwork/item", { method: "POST", body: { id: d.id, values } });
-      toast("Nœud enregistré"); dlg.close(); loadGraph();
-    } });
-  } catch (e) { $("#edit-form").replaceChildren(el("p", { className: "ko", textContent: e.message })); }
+  // assistant : analyse du nœud au regard du modèle onto-éthique et propositions à cocher ; formulaire à la main
+  openItemAssist($("#edit-form"), { api, toast, item: d.id, title: d.title, eco: state.eco, templateForm,
+    onSaved: () => { dlg.close(); loadGraph(); } });
 }
 
 // suppression : conséquences (parents, enfants, écosystèmes), retrait du réseau ou suppression dans Omeka S si inutilisé

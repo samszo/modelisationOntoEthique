@@ -12,6 +12,7 @@ import { ontoEthiqueRoutes } from "./ontoethiqueRoutes";
 import { econetworkRoutes } from "./econetworkRoutes";
 import { ecospaceRoutes } from "./ecospaceRoutes";
 import { ecotextRoutes } from "./ecotextRoutes";
+import { itemAssistRoutes } from "./itemAssistRoutes";
 import { AGENTS, DIAGRAMS, type AgentInfo } from "../workflow/diagrams";
 import { readAgentOverrides, writeAgentOverride, AGENTS_CONFIG_FILE } from "../agents/overrides";
 import { agentEstimate, otherUsage, usageMatcher, usageRuns } from "../lib/metrics/usageHistory";
@@ -374,6 +375,11 @@ const routes: Record<string, (req: http.IncomingMessage, res: http.ServerRespons
     res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
     res.end(fs.readFileSync(path.join(PUBLIC_DIR, "pipelineJournal.js")));
   },
+  // module de l'assistant de modification d'un item (EcoSpace, EcoNetwork)
+  "GET /itemAssist.js": (_req, res) => {
+    res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+    res.end(fs.readFileSync(path.join(PUBLIC_DIR, "itemAssist.js")));
+  },
   // module des formulaires générés depuis les resource templates
   "GET /templateForm.js": (_req, res) => {
     res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
@@ -505,10 +511,13 @@ Object.assign(routes, ECOSPACE_ROUTES);
 // EcoSpace : nouvel écosystème depuis une description textuelle (autocomplétion, agents de suggestion et de modélisation)
 const ECOTEXT_ROUTES = ecotextRoutes({ config: currentOntoEthiqueConfig, costs: () => currentConfig().costs, serverOmk, sendJson, readBody });
 Object.assign(routes, ECOTEXT_ROUTES);
+// assistant de la fenêtre de modification d'un item (EcoSpace, EcoNetwork) : propositions conformes au modèle onto-éthique
+const ASSIST_ROUTES = itemAssistRoutes({ config: currentOntoEthiqueConfig, costs: () => currentConfig().costs, serverOmk, sendJson, readBody });
+Object.assign(routes, ASSIST_ROUTES);
 
 // routes propres à une application (les autres sont communes à tous les serveurs)
 const APP_ONLY: Record<string, AppName> = {
-  ...Object.fromEntries([...Object.keys(ONTOETHIQUE_ROUTES), ...Object.keys(ECONETWORK_ROUTES), ...Object.keys(ECOSPACE_ROUTES), ...Object.keys(ECOTEXT_ROUTES)].map(k => [k, "ontoethique" as AppName])),
+  ...Object.fromEntries([...Object.keys(ONTOETHIQUE_ROUTES), ...Object.keys(ECONETWORK_ROUTES), ...Object.keys(ECOSPACE_ROUTES), ...Object.keys(ECOTEXT_ROUTES), ...Object.keys(ASSIST_ROUTES)].map(k => [k, "ontoethique" as AppName])),
 };
 
 // documentation HTML générée par npm run docs (docs/html)
