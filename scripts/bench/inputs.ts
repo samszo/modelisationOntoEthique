@@ -31,12 +31,23 @@ Il ne ressent rien et ne fait aucun saut d'une essence à une autre : il ne rés
 ];
 
 // documents d'une collection Zotero, lus une seule fois puis mis en cache, au plus `max` (une pièce jointe par notice,
-// PDF de préférence) ; lecture seule : contrairement à l'outil fetchZoteroData, rien n'est écrit dans Omeka S
+// PDF de préférence) ; fichier absent du stockage Zotero : texte déjà extrait par l'application dans Omeka S.
+// Lecture seule : contrairement à l'outil fetchZoteroData, rien n'est écrit dans Omeka S
 export async function zoteroDocuments(collection: string, max: number, group = process.env.ZOTERO_GROUP_ID): Promise<ZoteroArticle[]> {
   const file = path.join(CACHE_DIR, `zotero-${collection.replace(/[^\w-]/g, "_")}.json`);
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, "utf-8"));
   const { Zotero, tagNames } = await import("../../src/lib/zotero/zotero");
   const { extractAttachment } = await import("../../src/lib/extraction/attachmentExtract");
+  const { getOmk } = await import("../../src/lib/omeka/omk");
+  const { loadAnnotations } = await import("../../src/lib/omeka/oaAnnotations");
+  let omk: any = null;
+  // texte et annotations d'un document déjà enregistré dans Omeka S (dcterms:identifier = clé Zotero)
+  const fromOmeka = async (key: string) => {
+    omk ??= await getOmk();
+    const item = (await omk.searchItemsByProp("dcterms:identifier", key))?.[0];
+    if (!item) return null;
+    return { text: String(item["dcterms:description"]?.[0]?.["@value"] ?? ""), annotations: await loadAnnotations(omk, item["o:id"]).catch(() => []) };
+  };
   const zotero = new Zotero(process.env.ZOTERO_USER_ID ?? "", process.env.ZOTERO_API_KEY ?? "", group || undefined);
   const items = await zotero.collectionItems(collection);
   const byKey = new Map(items.map((it: any) => [it.key, it]));
@@ -51,13 +62,21 @@ export async function zoteroDocuments(collection: string, max: number, group = p
     seen.add(parentKey ?? att.key);
     const parent: any = parentKey ? byKey.get(parentKey) ?? (await zotero.item(parentKey).catch(() => null)) : null;
     try {
-      const extracted = await extractAttachment(await zotero.file(att.key), att.data.contentType || "", att.data.filename || att.key);
-      const annotations = await zotero.annotations(att.key).catch(() => []);
-      if (!extracted.text.trim() && !annotations.length) continue;
-      console.log(`📥 [ZOTERO] ${parent?.data?.title || att.data.title} : ${extracted.text.length} caractères, ${annotations.length} annotation(s)`);
+      let extracted: { text: string; annotations: any[] } | null = null, source = "ZOTERO";
+      try {
+        const x = await extractAttachment(await zotero.file(att.key), att.data.contentType || "", att.data.filename || att.key);
+        extracted = { text: x.text, annotations: await zotero.annotations(att.key).catch(() => []) };
+      } catch {
+        extracted = await fromOmeka(att.key);
+        source = "OMEKA";
+      }
+      if (!extracted) { console.warn(`⚠️ ${att.key} : fichier absent de Zotero et document absent d'Omeka S`); continue; }
+      const { text, annotations } = extracted;
+      if (!text.trim() && !annotations.length) continue;
+      console.log(`📥 [${source}] ${parent?.data?.title || att.data.title} : ${text.length} caractères, ${annotations.length} annotation(s)`);
       articles.push({
         zoteroKey: att.key, parentKey, title: parent?.data?.title || att.data.title, format: att.data.contentType || "",
-        text: extracted.text.slice(0, 20000), annotations, tags: [...new Set([...tagNames(parent?.data), ...tagNames(att.data)])],
+        text: text.slice(0, 20000), annotations, tags: [...new Set([...tagNames(parent?.data), ...tagNames(att.data)])],
         images: [], accessed: null, collectionKeys: [collection],
       });
     } catch (e) {

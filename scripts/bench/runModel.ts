@@ -50,6 +50,7 @@ async function main() {
   const { computeMetrics } = await import("../../src/lib/ontoethique/metrics");
   const { adaSynthesis } = await import("../../src/lib/ontoethique/synthesis");
   const P = await import("../../src/lib/ontoethique/prompts");
+  const { slug } = await import("../../src/lib/ontoethique/model");
 
   const input = JSON.parse(fs.readFileSync(inputFile!, "utf-8"));
   const stages: string[] = input.stages ?? ["existences", "pulsations", "ada"];
@@ -79,10 +80,16 @@ async function main() {
 
   // 2. pulsations : existences fixées (celles de l'exemple) pour que chaque modèle évalue exactement la même chose
   if (stages.includes("pulsations")) {
-    const existences = input.existences ?? example.existences;
+    // sans existences fixées (passe de référence sur une collection) : celles que le modèle vient d'identifier
+    const kindIds = new Set(config.kinds.map((k: any) => k.id));
+    const existences = input.existences ?? (out.stages.existences?.existences ?? []).map((x: any) => ({
+      id: slug(x.id || x.name), name: String(x.name || x.id), kind: kindIds.has(slug(String(x.kind ?? ""))) ? slug(String(x.kind)) : "environnement",
+      description: x.description || undefined, dimensions: {}, cribles: x.cribles ?? [], origin: "agent",
+    }));
+    if (!existences.length) throw new Error("aucune existence pour l'évaluation des affects");
     const common = { activite: P.formatActivity(input.activity), existences: P.formatExistences(existences, config), grille: P.formatGrid(config), valeurs: P.formatValues(config) };
     const schema = P.pulsationsSchema(config);
-    out.stages.pulsations = { documents: [] };
+    out.stages.pulsations = { existences, documents: [] };
     for (const [i, a] of documents.entries()) {
       console.log(`🧠 [${modelId}] Évaluateur des affects — [D${i + 1}] ${a.title}`);
       const started = Date.now();

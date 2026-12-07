@@ -124,17 +124,33 @@ async function main() {
   const { ontoEthiqueConfig: config } = await import("../../src/config/ontoethique");
   const example = articleExample("bench", config);
   const documents = zotero ? await zoteroDocuments(zotero, Number(arg("max", "10")), arg("group") || undefined) : articleDocuments();
-  const input = { corpus, stages, activity: example.activity, existences: example.existences, documents };
+  if (!documents.length) throw new Error("aucun document lisible dans la collection");
+  // activité : celle de l'exemple pour l'article ; pour une collection, l'activité de la configuration de l'application
+  const activity = zotero ? config.activity : example.activity;
   fs.mkdirSync(CACHE_DIR, { recursive: true });
-  const inputFile = path.join(CACHE_DIR, `entrees-${corpus}.json`);
-  fs.writeFileSync(inputFile, JSON.stringify(input, null, 2));
+  const inputFile = (name: string, existences: any[] | null) => {
+    const file = path.join(CACHE_DIR, `entrees-${corpus}-${name}.json`);
+    fs.writeFileSync(file, JSON.stringify({ corpus, stages, activity, existences, documents }, null, 2));
+    return file;
+  };
+  // existences fixées pour l'évaluation des affects : celles de l'exemple (article), sinon celles de la passe de référence
+  // Albert, qui passe donc en premier
+  const refSpec = specs.find(s => s.providerName === "albert");
+  const ordered = refSpec ? [refSpec, ...specs.filter(s => s !== refSpec)] : specs;
+  const fixedExistences = (): any[] | null => {
+    if (!zotero) return example.existences;
+    if (!refSpec || !fs.existsSync(refSpec.file)) return null;
+    return JSON.parse(fs.readFileSync(refSpec.file, "utf-8")).stages?.pulsations?.existences ?? null;
+  };
 
   // passes des modèles (une passe déjà faite est réutilisée : la référence Albert n'est appelée qu'une fois)
-  for (const s of specs) {
+  for (const s of ordered) {
     if (fs.existsSync(s.file) && !force.has(s.label) && !force.has(s.model)) { console.log(`♻️  ${s.label} : passe existante réutilisée`); continue; }
+    const existences = s === refSpec ? (zotero ? null : example.existences) : fixedExistences();
+    if (zotero && s !== refSpec && !existences) { console.warn(`⚠️ ${s.label} : pas de passe de référence Albert pour fixer les existences, passe ignorée`); continue; }
     fs.mkdirSync(path.dirname(s.file), { recursive: true });
     console.log(`🚀 ${s.label}`);
-    const r = spawnSync(process.execPath, [require.resolve("tsx/cli"), path.join(__dirname, "runModel.ts"), inputFile, s.file, s.provider, s.model], { stdio: "inherit" });
+    const r = spawnSync(process.execPath, [require.resolve("tsx/cli"), path.join(__dirname, "runModel.ts"), inputFile(slugify(s.label), existences), s.file, s.provider, s.model], { stdio: "inherit" });
     if (r.status !== 0) { console.warn(`⚠️ ${s.label} : la passe a échoué`); continue; }
     if (s.providerName === "ollama") {
       const run = JSON.parse(fs.readFileSync(s.file, "utf-8"));
@@ -142,6 +158,7 @@ async function main() {
       fs.writeFileSync(s.file, JSON.stringify(run, null, 2));
     }
   }
+  const scored = fixedExistences() ?? [];
 
   const runs = specs.filter(s => fs.existsSync(s.file)).map(s => ({ spec: s, run: JSON.parse(fs.readFileSync(s.file, "utf-8")) }));
   const ref = runs.find(r => r.spec.providerName === "albert");
@@ -154,12 +171,12 @@ async function main() {
       for (const [k, v] of Object.entries(p.values ?? {})) if (typeof v === "number") human.set(`${docOf[p.existence]}|${p.existence}|${k}`, v);
     }
   }
-  const refScores = ref ? scores(ref.run, example.existences) : new Map();
+  const refScores = ref ? scores(ref.run, scored) : new Map();
   const refExistences = ref?.run?.stages?.existences?.existences ?? [];
 
   const rows = runs.map(({ spec, run }) => {
     const c = calls(run);
-    const sc = scores(run, example.existences);
+    const sc = scores(run, scored);
     const ex = run.stages?.existences?.existences ?? [];
     return {
       spec, run, c,
@@ -194,7 +211,7 @@ async function main() {
 
   const md = [
     `# Banc d'essai des modèles — ontoÉthique (${corpus}, ${date})`, "",
-    `Entrées : ${documents.length} document(s) ${corpus === "article" ? "rédigés à partir de l'exemple de l'article (scripts/bench/inputs.ts)" : `de la collection Zotero ${zotero}`}, existences fixées pour l'évaluation des affects (celles de l'exemple), synthèse de l'ADA sur le modèle de l'exemple.`,
+    `Entrées : ${documents.length} document(s) ${corpus === "article" ? "rédigés à partir de l'exemple de l'article (scripts/bench/inputs.ts)" : `de la collection Zotero ${zotero}`}, existences fixées pour l'évaluation des affects (${zotero ? "celles de la passe de référence Albert" : "celles de l'exemple"}), synthèse de l'ADA sur le modèle de l'exemple.`,
     `Référence : ${ref ? ref.spec.label : "aucune passe Albert"}${human.size ? " ; notes humaines de l'exemple de l'article" : ""}.`, "",
     "| Modèle | Appels OK | Schéma OK | Existences | Recouvr. réf. | Recouvr. humain | Écart moy. réf. | Accord signe réf. | Écart moy. humain | Accord signe humain | Durée (s) | Tokens/s |",
     "|---|---|---|---|---|---|---|---|---|---|---|---|",
