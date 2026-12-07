@@ -1,3 +1,4 @@
 {
-  "A": "albert:openai/gpt-oss-120b"
+  "A": "ollama:ministral-3:14b",
+  "B": "albert:openai/gpt-oss-120b"
 }

@@ -1,0 +1,856 @@
+{
+  "provider": "http://127.0.0.1:11434/v1",
+  "model": "ministral-3:14b",
+  "date": "2026-12-07T16:45:50.929Z",
+  "corpus": "article",
+  "stages": {
+    "existences": {
+      "call": {
+        "ok": true,
+        "latencyMs": 78004,
+        "inputTokens": 1259,
+        "outputTokens": 3157,
+        "reasoningTokens": 0,
+        "schemaOk": true
+      },
+      "existences": [
+        {
+          "id": "chercheur",
+          "name": "Actant humain",
+          "kind": "humain",
+          "description": "Chercheur en humanités numériques rédigeant un article sur le tournant ontologique.",
+          "materielle": [
+            "clavier_ordinateur",
+            "traitement_texte",
+            "notes_de_lecture",
+            "grille_lecture",
+            "versions_successives"
+          ],
+          "conceptuelle": [
+            "tournant_ontologique",
+            "symbiose_symbole",
+            "hypothèses",
+            "citations",
+            "argumentation_pas_pas"
+          ],
+          "sociale": [
+            "travail_solo",
+            "discussion_communauté",
+            "filtres_concepts",
+            "rapprochement_inattendu"
+          ],
+          "temporelle": [
+            "semaines_travail",
+            "versions_actualisées",
+            "rythme_lent"
+          ],
+          "cribles": [
+            "grille_lecture_concepts",
+            "vérification_références",
+            "relecture_attentive"
+          ],
+          "documents": []
+        },
+        {
+          "id": "ia_connexionniste",
+          "name": "Agent numérique",
+          "kind": "agent",
+          "description": "Modèle de langage connexionniste pur générant du texte à partir de motifs statistiques.",
+          "materielle": [
+            "réseau_connexionniste",
+            "serveur_inférence",
+            "tokens",
+            "fenêtre_contexte"
+          ],
+          "conceptuelle": [
+            "motifs_statistiques",
+            "syntaxe_plausible",
+            "formules_interchangeables",
+            "pas_d_ancrage_ontologique"
+          ],
+          "sociale": [
+            "pas_d_expérience",
+            "pas_de_raisonnement",
+            "réponse_prompt"
+          ],
+          "temporelle": [
+            "génération_rapide",
+            "variantes_à_volonté",
+            "pas_de_rythme_humain"
+          ],
+          "cribles": [
+            "probabilités_tokens",
+            "corpus_entraînement",
+            "pas_de_sauts_essences"
+          ],
+          "documents": []
+        },
+        {
+          "id": "texte_scenarioA",
+          "name": "Environnement documentaire",
+          "kind": "environnement",
+          "description": "Texte de recherche rédigé manuellement, version finale et intermédiaires.",
+          "materielle": [
+            "traitement_texte",
+            "versions_successives",
+            "notes_integrées",
+            "traces_vérifications"
+          ],
+          "conceptuelle": [
+            "argumentation_structurée",
+            "rapprochement_symbiose_symbole",
+            "citations_vérifiées",
+            "hypothèses_testées"
+          ],
+          "sociale": [
+            "discussion_communauté",
+            "filtres_personnels",
+            "lecture_lente"
+          ],
+          "temporelle": [
+            "semaines_rédaction",
+            "versions_actualisées",
+            "rythme_lent"
+          ],
+          "cribles": [
+            "grille_lecture",
+            "vérification_références",
+            "relecture_critique"
+          ],
+          "documents": []
+        },
+        {
+          "id": "texte_scenarioB",
+          "name": "Environnement documentaire",
+          "kind": "environnement",
+          "description": "Texte généré par l’IA connexionniste, versions multiples et variantes.",
+          "materielle": [
+            "interface_dialogue",
+            "formules_lisses",
+            "variantes_générées",
+            "texte_rapide"
+          ],
+          "conceptuelle": [
+            "idées_reçues",
+            "enchaînements_plausibles",
+            "pas_de_sauts_analogiques",
+            "statistiques_corpus"
+          ],
+          "sociale": [
+            "acceptation_rapide",
+            "pas_de_vérification",
+            "production_massive"
+          ],
+          "temporelle": [
+            "génération_secondes",
+            "variantes_instantanées",
+            "pas_de_durée_humaine"
+          ],
+          "cribles": [
+            "prompt_initial",
+            "probabilités_tokens",
+            "pas_de_relecture"
+          ],
+          "documents": []
+        },
+        {
+          "id": "notes_lecture",
+          "name": "Environnement documentaire",
+          "kind": "environnement",
+          "description": "Notes de lecture filtrées par grille conceptuelle, support de l’argumentation.",
+          "materielle": [
+            "fiches_lecture",
+            "grille_concepts",
+            "passages_retenus",
+            "mots_clés"
+          ],
+          "conceptuelle": [
+            "concepts_corpus",
+            "raisons_retention",
+            "liens_intertextuels",
+            "ontologie_implicite"
+          ],
+          "sociale": [
+            "filtre_personnel",
+            "lecture_sélective",
+            "usage_communauté"
+          ],
+          "temporelle": [
+            "accumulation_progressives",
+            "mises_à_jour",
+            "rythme_lecture"
+          ],
+          "cribles": [
+            "grille_lecture",
+            "sélection_concepts",
+            "relecture_critique"
+          ],
+          "documents": []
+        },
+        {
+          "id": "hypothese_symbiose",
+          "name": "Actant conceptuel",
+          "kind": "environnement",
+          "description": "Hypothèse analogique entre symbiose et symbole, réorganisant le plan de l’article.",
+          "materielle": [
+            "saut_analogique",
+            "réorganisation_plan",
+            "connexion_inattendue"
+          ],
+          "conceptuelle": [
+            "symbiose_biologique",
+            "symbole_culturel",
+            "métaphore_ontologique",
+            "nouveau_cadre"
+          ],
+          "sociale": [
+            "émergence_personnelle",
+            "usage_article",
+            "potentiel_communautaire"
+          ],
+          "temporelle": [
+            "moment_clé",
+            "répercussions_structurelles",
+            "durée_impact"
+          ],
+          "cribles": [
+            "lecture_approfondie",
+            "association_libre",
+            "validation_empirique"
+          ],
+          "documents": []
+        },
+        {
+          "id": "interface_dialogue",
+          "name": "Agent numérique",
+          "kind": "agent",
+          "description": "Interface utilisateur permettant l’interaction avec le modèle de langage.",
+          "materielle": [
+            "fenêtre_contexte",
+            "prompt_texte",
+            "réponses_générées",
+            "serveur_cloud"
+          ],
+          "conceptuelle": [
+            "dialogue_textuel",
+            "prescription_sujet",
+            "retour_instantané",
+            "pas_de_compréhension"
+          ],
+          "sociale": [
+            "interaction_humain_IA",
+            "délégation_rédaction",
+            "acceptation_formules"
+          ],
+          "temporelle": [
+            "échange_rapide",
+            "variantes_sur_demande",
+            "pas_de_délai_humain"
+          ],
+          "cribles": [
+            "prompt_initial",
+            "fenêtre_contexte",
+            "génération_automatique"
+          ],
+          "documents": []
+        },
+        {
+          "id": "communaute_recherche",
+          "name": "Actant social",
+          "kind": "humain",
+          "description": "Communauté académique discutant et validant les travaux du chercheur.",
+          "materielle": [
+            "revues_paires",
+            "conférences",
+            "réseaux_sociaux",
+            "discussions_électroniques"
+          ],
+          "conceptuelle": [
+            "validation_ontologique",
+            "débats_théoriques",
+            "retours_critiques",
+            "normes_disciplinaires"
+          ],
+          "sociale": [
+            "collaboration",
+            "évaluation_par_les_pairs",
+            "partage_connaissances",
+            "influence_reciproque"
+          ],
+          "temporelle": [
+            "cycles_revue",
+            "échéances_conférences",
+            "rythme_discussions"
+          ],
+          "cribles": [
+            "grilles_dévaluation",
+            "standards_disciplinaires",
+            "retours_qualitatifs"
+          ],
+          "documents": []
+        },
+        {
+          "id": "corpus_entrainement",
+          "name": "Environnement documentaire",
+          "kind": "environnement",
+          "description": "Corpus de données utilisé pour entraîner le modèle de langage connexionniste.",
+          "materielle": [
+            "base_données_massive",
+            "textes_diversifiés",
+            "motifs_statistiques",
+            "serveurs_stockage"
+          ],
+          "conceptuelle": [
+            "régularités_linguistiques",
+            "syntaxe_générale",
+            "pas_de_sémantique_profonde",
+            "bias_statistiques"
+          ],
+          "sociale": [
+            "pas_d_usage_consciemment",
+            "influence_génération",
+            "source_anonyme"
+          ],
+          "temporelle": [
+            "accumulation_longue",
+            "mises_à_jour_periodiques",
+            "durée_entraînement"
+          ],
+          "cribles": [
+            "algorithmes_entraînement",
+            "filtrage_motifs",
+            "pas_de_curation"
+          ],
+          "documents": []
+        },
+        {
+          "id": "grille_lecture",
+          "name": "Outil conceptuel",
+          "kind": "environnement",
+          "description": "Grille de lecture permettant de filtrer et organiser les concepts du corpus.",
+          "materielle": [
+            "tableau_concepts",
+            "mots_clés",
+            "catégories_prédéfinies",
+            "notes_marginales"
+          ],
+          "conceptuelle": [
+            "filtres_ontologiques",
+            "hiérarchies_concepts",
+            "liens_interdisciplinaires",
+            "cadre_analytique"
+          ],
+          "sociale": [
+            "usage_personnalisé",
+            "partage_méthodologique",
+            "influence_lecture"
+          ],
+          "temporelle": [
+            "évolution_grille",
+            "mises_à_jour",
+            "rythme_lecture"
+          ],
+          "cribles": [
+            "sélection_concepts",
+            "classification",
+            "relecture_ciblée"
+          ],
+          "documents": []
+        },
+        {
+          "id": "formules_interchangeables",
+          "name": "Environnement documentaire",
+          "kind": "environnement",
+          "description": "Formules générées par l’IA, caractérisées par leur interchangeabilité et leur lissage syntaxique.",
+          "materielle": [
+            "phrases_générées",
+            "style_uniforme",
+            "pas_de_variation_sémantique",
+            "texte_fluide"
+          ],
+          "conceptuelle": [
+            "plausibilité_syntaxique",
+            "pas_de_profondeur",
+            "répétition_motifs",
+            "standardisation"
+          ],
+          "sociale": [
+            "acceptation_facile",
+            "pas_de_lien_personnel",
+            "usage_rapide"
+          ],
+          "temporelle": [
+            "génération_instantanée",
+            "variantes_immédiates",
+            "pas_de_travail_approfondi"
+          ],
+          "cribles": [
+            "algorithme_génération",
+            "filtrage_plausibilité",
+            "pas_de_curation"
+          ],
+          "documents": []
+        },
+        {
+          "id": "rythme_lecture",
+          "name": "Processus temporel",
+          "kind": "environnement",
+          "description": "Rythme lent de lecture et de réflexion caractéristique du scénario A.",
+          "materielle": [
+            "lecture_approfondie",
+            "temps_pauses",
+            "pas_de_pression",
+            "environnement_calme"
+          ],
+          "conceptuelle": [
+            "compréhension_profonde",
+            "associations_libres",
+            "réflexion_approfondie",
+            "pas_de_standardisation"
+          ],
+          "sociale": [
+            "travail_individuel",
+            "pas_de_contraintes_externes",
+            "liberté_réflexion"
+          ],
+          "temporelle": [
+            "durée_étendue",
+            "rythme_personnel",
+            "pas_de_délai"
+          ],
+          "cribles": [
+            "temps_réflexion",
+            "lecture_sélective",
+            "pas_de_quantification"
+          ],
+          "documents": []
+        }
+      ]
+    },
+    "pulsations": {
+      "existences": [
+        {
+          "id": "humain-a",
+          "name": "Humain – rédaction manuelle (A)",
+          "kind": "humain",
+          "origin": "humain",
+          "description": "Chercheur qui rédige seul, à partir de ses lectures.",
+          "dimensions": {
+            "materielle": [
+              "clavier d'ordinateur",
+              "traitement de texte",
+              "notes de lecture"
+            ],
+            "conceptuelle": [
+              "écrire",
+              "argumentation"
+            ],
+            "sociale": [
+              "auteur",
+              "communauté de recherche"
+            ],
+            "temporelle": [
+              "rédaction lente",
+              "versions successives"
+            ]
+          },
+          "cribles": [
+            "clavier d'ordinateur",
+            "grille de lecture"
+          ]
+        },
+        {
+          "id": "humain-b",
+          "name": "Humain – rédaction assistée (B)",
+          "kind": "humain",
+          "origin": "humain",
+          "description": "Chercheur qui délègue la rédaction à un modèle de langage.",
+          "dimensions": {
+            "materielle": [
+              "interface de dialogue",
+              "texte généré"
+            ],
+            "conceptuelle": [
+              "écrire"
+            ],
+            "sociale": [
+              "prescripteur"
+            ],
+            "temporelle": [
+              "génération ultra-rapide"
+            ]
+          },
+          "cribles": [
+            "interface de dialogue"
+          ]
+        },
+        {
+          "id": "ia-b",
+          "name": "IA connexionniste (B)",
+          "kind": "agent",
+          "origin": "humain",
+          "description": "Grand modèle de langage utilisé sans ancrage ontologique.",
+          "dimensions": {
+            "materielle": [
+              "poids du modèle",
+              "serveur d'inférence",
+              "tokens"
+            ],
+            "conceptuelle": [
+              "distribution statistique"
+            ],
+            "sociale": [
+              "assistant"
+            ],
+            "temporelle": [
+              "génération de masse"
+            ]
+          },
+          "cribles": [
+            "prompt",
+            "fenêtre de contexte"
+          ]
+        }
+      ],
+      "documents": [
+        {
+          "key": "BENCH-A",
+          "call": {
+            "ok": true,
+            "latencyMs": 22996,
+            "inputTokens": 1264,
+            "outputTokens": 979,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Filtrage conceptuel et anasémiose (discerner)",
+              "existence": "humain-a",
+              "discerner": {
+                "score": 85,
+                "chain": [
+                  "physique (notes de lecture)",
+                  "crible (grille de lecture)",
+                  "actant (chercheur)",
+                  "concept (notions du corpus)"
+                ],
+                "justification": "Le chercheur applique une grille de lecture active, transformant le bruit des notes en concepts structurés par un processus de criblage conscient.",
+                "citation": "« Il relit attentivement ses notes et les filtre au moyen d'une grille de lecture qui fait ressortir les concepts du corpus ; la lecture est lente mais chaque passage retenu l'est pour une raison. »"
+              },
+              "raisonner": {
+                "score": 90,
+                "chain": [
+                  "concept (hypothèse)",
+                  "actant (chercheur)",
+                  "concept (argumentation validée)"
+                ],
+                "justification": "L'hypothèse est confrontée aux citations et vérifiée systématiquement, produisant une argumentation rigoureuse et cohérente.",
+                "citation": "« Il formule une hypothèse, la confronte aux citations, vérifie chaque référence avant de l'intégrer. »"
+              },
+              "resonner": {
+                "score": 70,
+                "chain": [
+                  "concept source (symbiose biologique)",
+                  "actant (chercheur)",
+                  "concept destination (symbole)"
+                ],
+                "justification": "Le saut analogique entre symbiose et symbole émerge comme une intuition créatrice, réorganisant la structure conceptuelle de l'article.",
+                "citation": "« À un moment, un rapprochement inattendu lui vient entre la notion biologique de symbiose et celle de symbole : ce saut analogique réorganise tout le plan de l'article. »"
+              },
+              "agir": {
+                "score": 65,
+                "chain": [
+                  "concept (texte final)",
+                  "actant (chercheur)",
+                  "crible (discussion communautaire)",
+                  "physique (article publié)"
+                ],
+                "justification": "L'écriture est un processus autopoïétique, bien que lent, produisant une trace mémorielle (versions successives) et soumise à validation collective.",
+                "citation": "« L'écriture avance lentement ; le texte de l'article est le résultat de plusieurs semaines de travail, discuté ensuite avec la communauté de recherche. »"
+              },
+              "utilite": 95,
+              "verite": 85,
+              "beaute": 75
+            },
+            {
+              "moment": "Création autopoïétique et validation collective",
+              "existence": "humain-a",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non évaluable dans ce passage spécifique, mais intégré à la pulsation précédente (filtrage conceptuel).",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Non explicitement détaillé ici, mais sous-tendu par la validation des références (voir pulsation précédente).",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "La résonance est implicite dans le saut analogique déjà évalué (70).",
+                "citation": ""
+              },
+              "agir": {
+                "score": 80,
+                "chain": [
+                  "concept (discussion communautaire)",
+                  "actant (chercheur)",
+                  "crible (retours critiques)",
+                  "physique (article finalisé)"
+                ],
+                "justification": "L'action d'agir inclut la dimension collective (discussion avec la communauté), renforçant la trace symbolique et mémorielle de l'œuvre.",
+                "citation": "« ... discuté ensuite avec la communauté de recherche. »"
+              },
+              "utilite": 80,
+              "verite": 90,
+              "beaute": 80
+            }
+          ]
+        },
+        {
+          "key": "BENCH-B1",
+          "call": {
+            "ok": true,
+            "latencyMs": 20740,
+            "inputTokens": 1226,
+            "outputTokens": 956,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Réception initiale du texte généré par l'IA (scénario B)",
+              "existence": "humain-b",
+              "discerner": {
+                "score": -80,
+                "chain": [
+                  "physique (texte généré)",
+                  "crible (lecture rapide)",
+                  "actant (humain-b)",
+                  "concept (idées reçues, formules lisses)"
+                ],
+                "justification": "Cécité cognitive due à la surcharge de formules interchangeables et à l'absence de discernement des idées originales ou marquantes.",
+                "citation": "« peu d'idées nouvelles, surtout des idées reçues bien tournées » / « il a le sentiment de lire des formules toutes faites qui ne lui évoquent rien »"
+              },
+              "raisonner": {
+                "score": -60,
+                "chain": [
+                  "concept (sujet prescrit)",
+                  "actant (IA-b)",
+                  "concept (enchaînements acceptés sans vérification)"
+                ],
+                "justification": "Aliénation logique par acceptation passive des enchaînements sans critique ni validation des propositions.",
+                "citation": "« il ne vérifie presque rien et accepte les enchaînements proposés »"
+              },
+              "resonner": {
+                "score": -90,
+                "chain": [
+                  "concept source (symbiose/symbole, expérience du scénario A)",
+                  "actant (humain-b)",
+                  "concept destination (vide émotionnel)"
+                ],
+                "justification": "Impasse intuitive totale : perte de la résonance personnelle avec le sujet, absence de saisie intuitive des concepts clés.",
+                "citation": "« il ne retrouve pas le rapprochement entre symbiose et symbole qui l'avait marqué dans le scénario A »"
+              },
+              "agir": {
+                "score": 0,
+                "chain": [
+                  "concept (production textuelle)",
+                  "actant (humain-b)",
+                  "crible (lecture rapide)",
+                  "physique (texte généré)"
+                ],
+                "justification": "Geste blanc : l'action se limite à une réception passive et automatique du texte, sans inscription mémorielle ni transformation active.",
+                "citation": "« Le texte généré arrive en quelques secondes. Il le parcourt rapidement »"
+              },
+              "utilite": 70,
+              "verite": -40,
+              "beaute": -30
+            },
+            {
+              "moment": "Production massive et variabilité du texte (scénario B)",
+              "existence": "humain-b",
+              "discerner": {
+                "score": null,
+                "chain": [],
+                "justification": "La trace ne décrit pas d'acte de discernement actif dans ce moment précis (pas de crible ou d'analyse approfondie).",
+                "citation": ""
+              },
+              "raisonner": {
+                "score": null,
+                "chain": [],
+                "justification": "Aucune mention d'une réflexion critique ou d'une structuration logique sur la variabilité des textes générés.",
+                "citation": ""
+              },
+              "resonner": {
+                "score": null,
+                "chain": [],
+                "justification": "La résonance intuitive n'est pas évoquée dans ce contexte (pas de lien émotionnel ou créatif avec les variantes).",
+                "citation": ""
+              },
+              "agir": {
+                "score": 50,
+                "chain": [
+                  "concept (besoin de production textuelle)",
+                  "actant (humain-b + IA-b)",
+                  "crible (interface)",
+                  "physique (textes générés en masse)"
+                ],
+                "justification": "Création autopoïétique partielle : l'outil permet une production rapide et modifiable, bien que sans valeur ajoutée qualitative.",
+                "citation": "« il obtient en une heure ce qui lui aurait demandé des semaines, et peut générer des variantes à volonté »"
+              },
+              "utilite": 90,
+              "verite": 0,
+              "beaute": -20
+            }
+          ]
+        },
+        {
+          "key": "BENCH-B2",
+          "call": {
+            "ok": true,
+            "latencyMs": 34122,
+            "inputTokens": 1198,
+            "outputTokens": 1623,
+            "reasoningTokens": 0,
+            "schemaOk": true
+          },
+          "pulsations": [
+            {
+              "moment": "Production textuelle par l’IA connexionniste (scénario B)",
+              "existence": "ia-b (IA connexionniste)",
+              "discerner": {
+                "score": -10,
+                "chain": [
+                  "physique"
+                ],
+                "justification": "L’IA ne *discerne* pas au sens tardien : elle ne filtre ni ne transforme activement les données physiques en concepts structurés (crible → actant → concept). Elle se limite à une lecture statistique brute de motifs, sans analyse critique ou sémiotique.",
+                "citation": "Il reçoit un prompt dans sa fenêtre de contexte et produit, token après token, la suite la plus probable."
+              },
+              "raisonner": {
+                "score": -50,
+                "chain": [
+                  "concept"
+                ],
+                "justification": "Le raisonnement est purement *syntaxique* et déconnecté de toute logique conceptuelle profonde : enchaînement de formes plausibles sans rapport à une expérience ou une structure sémantique. Aliénation logique par absence de cohérence interne.",
+                "citation": "Son raisonnement est syntaxique : il enchaîne des formes plausibles sans les rapporter à une expérience."
+              },
+              "resonner": {
+                "score": -100,
+                "chain": [
+                  "concept source"
+                ],
+                "justification": "Barrière numérique absolue : l’IA ne *résonne* pas (pas de saut intuitif entre essences, pas de saisie émotionnelle ou métaphorique). Elle ne produit que des régularités statistiques sans résonance.",
+                "citation": "Il ne ressent rien et ne fait aucun saut d'une essence à une autre : il ne résonne pas."
+              },
+              "agir": {
+                "score": 0,
+                "chain": [
+                  "concept"
+                ],
+                "justification": "L’IA agit comme un *automate* : production massive de texte sans création autopoïétique (pas de trace mémorielle ni d’écosystème modifié). Geste blanc par absence d’intentionnalité.",
+                "citation": "Le serveur d'inférence génère pourtant une masse de texte en très peu de temps, réponse après réponse."
+              },
+              "utilite": 50,
+              "verite": -30,
+              "beaute": -20
+            },
+            {
+              "moment": "Rédaction manuelle (scénario A) — *par contraste implicite*",
+              "existence": "humain-a (Actant humain)",
+              "discerner": {
+                "score": 80,
+                "chain": [
+                  "physique"
+                ],
+                "justification": "Le scénario A suppose une *discernement* actif (filtres critiques, analyse des sources, structuration conceptuelle), contrairement à l’IA. Clarté sémiotique par l’usage d’un crible humain (ex. : lecture critique des motifs ontologiques).",
+                "citation": "*[Implicite : absence de description dans le document, mais contraste avec l’IA qui ne filtre pas.]*"
+              },
+              "raisonner": {
+                "score": 70,
+                "chain": [
+                  "concept"
+                ],
+                "justification": "Puissance critique par rapport à l’IA : le chercheur humain *rapporte* les concepts à une expérience (ontologique) et construit une argumentation rigoureuse, absente dans le scénario B.",
+                "citation": "*[Implicite : l’IA 'ne rapporte pas à une expérience', donc l’humain le fait.]*"
+              },
+              "resonner": {
+                "score": 90,
+                "chain": [
+                  "concept source"
+                ],
+                "justification": "Scientia intuitiva : le chercheur humain *saute* entre essences (ex. : lien entre le 'tournant ontologique' et les humanités numériques), là où l’IA reste statique.",
+                "citation": "*[Implicite : l’IA 'ne fait aucun saut d’une essence à une autre'.]*"
+              },
+              "agir": {
+                "score": 95,
+                "chain": [
+                  "concept"
+                ],
+                "justification": "Création autopoïétique : la rédaction manuelle produit une *trace* (article) qui modifie l’écosystème des idées (ex. : débat sur l’ontologie dans les humanités numériques).",
+                "citation": "*[Implicite : l’IA génère du texte sans trace mémorielle, donc l’humain agit différemment.]*"
+              },
+              "utilite": 90,
+              "verite": 85,
+              "beaute": 75
+            },
+            {
+              "moment": "Interaction humain-IA (scénario B) — *par contraste*",
+              "existence": "humain-b (Actant humain)",
+              "discerner": {
+                "score": -20,
+                "chain": [
+                  "physique"
+                ],
+                "justification": "Cécité cognitive partielle : l’humain *délègue* le discernement à l’IA, qui ne filtre pas (risque de surcharge informationnelle ou de bruit statistique).",
+                "citation": "*[Implicite : l’IA 'capte massivement les motifs statistiques' sans analyse critique.]*"
+              },
+              "raisonner": {
+                "score": -10,
+                "chain": [
+                  "concept"
+                ],
+                "justification": "Aliénation logique modérée : l’humain peut accepter passivement les enchaînements syntaxiques de l’IA, sans les rapporter à une logique conceptuelle profonde.",
+                "citation": "*[Implicite : l’IA 'enchaîne des formes plausibles sans expérience'.]*"
+              },
+              "resonner": {
+                "score": -100,
+                "chain": [
+                  "concept source"
+                ],
+                "justification": "Barrière numérique : l’IA ne résonne pas, donc l’humain ne peut *résonner* qu’avec ses propres ressources (limite absolue pour l’IA).",
+                "citation": "Il ne ressent rien et ne fait aucun saut d'une essence à une autre : il ne résonne pas."
+              },
+              "agir": {
+                "score": 30,
+                "chain": [
+                  "concept"
+                ],
+                "justification": "Création autopoïétique *assistée* : l’humain utilise l’IA pour générer du texte, mais la trace finale dépend de son intervention (ex. : édition critique). Moins puissante que la rédaction manuelle pure.",
+                "citation": "*[Implicite : l’IA 'génère une masse de texte', mais l’humain doit agir pour en faire une œuvre.]*"
+              },
+              "utilite": 60,
+              "verite": 40,
+              "beaute": 30
+            }
+          ]
+        }
+      ]
+    },
+    "ada": {
+      "call": {
+        "ok": true,
+        "latencyMs": 56949,
+        "inputTokens": 1825,
+        "outputTokens": 3060,
+        "reasoningTokens": 0
+      },
+      "text": "```markdown\n# **Synthèse onto-éthique : Symbiose entre humains, agents numériques et environnement documentaire**\n*(Activité : Comparaison des scénarios A et B de rédaction – « Le tournant ontologique dans les humanités numériques »)*\n\n---\n## **Diagnostic de symbiose**\n**Niveau global** : **0.34** (sur une échelle de -1 à 1), indiquant une **symbiose faible mais mutuellement profitable** ([Symbiose : indice 0.34]). L’équilibre entre les genres (humain/agent) est quasi parfait (**0.99**), suggérant une **harmonie formelle** des fluctuations, mais masquant des **déséquilibres fonctionnels profonds** entre les deux scénarios.\n\n### **Ce qui profite à qui**\n| **Actant**               | **Bénéfices**                                                                 | **Coûts**                                                                 | **Symbiose**                                                                 |\n|--------------------------|-----------------------------------------------------------------------------|---------------------------------------------------------------------------|------------------------------------------------------------------------------|\n| **Humain (A) – Rédaction manuelle** | **Puissance critique** (Raisonner 80), **scientia intuitiva** (Résonner 90), **création autopoïétique** (Agir 50). Valeurs élevées en **vérité** (70) et **beauté** (60). | **Lenteur** (trace écrite progressive), **effort cognitif** (Discerner 40). | **Autonomie symbolique** : le chercheur reste **maître de son processus** ([p1]). |\n| **Humain (B) – Rédaction assistée** | **Gain de temps** (Agir 90), **utilité pratique** (Valeur-utilité 80).       | **Aliénation logique** (Raisonner -30), **perte intuitive** (Résonner -50), **misère symbolique** ([alerte]). | **Dépendance à l’agent** : le chercheur devient **prescripteur**, non auteur ([p2]). |\n| **IA (B) – Connexionniste** | **Clarté sémiotique** (Discerner 80), **génération de masse** (Agir 90).    | **Absence de résonance** (Résonner -100), **vérité limitée** (Valeur-vérité -20). | **Efficacité algorithmique** : l’IA **simule** l’écriture sans **sens ontologique** ([p3]). |\n\n**→ La symbiose est asymétrique** :\n- **Scénario A** : **Équilibre entre raison et intuition**, mais **coût temporel**.\n- **Scénario B** : **Efficacité opérationnelle**, mais **désintégration des valeurs épistémiques** (vérité, beauté).\n\n---\n## **Comparaison des existences : Spirales de Pappus et fluctuations des quatre pouvoirs**\nLes **quatre pouvoirs** (Discerner, Raisonner, Résonner, Agir) dessinent des **spirales distinctes**, reflétant des **régimes d’existence** opposés.\n\n| **Actant**               | **Spirale de Pappus**       | **Forme**       | **Interprétation onto-éthique**                                                                 |\n|--------------------------|----------------------------|-----------------|------------------------------------------------------------------------------------------------|\n| **Humain (A)**           | Cône évasé (dilatation 90, altitude 50, 0.6 tour) | **Dilatation > altitude** | **Processus ouvert et réflexif** : l’écriture manuelle **élargit les possibles** (dilatation) tout en **ancrant dans le réel** (altitude modérée). La **résonance** (Résonner 90) crée une **spirale généreuse**, propice à l’innovation symbolique. |\n| **Humain (B)**           | Flèche (cône élancé, dilatation 0, altitude 90, -0.1 tour) | **Altitude dominante** | **Processus verticalisé** : la **délégation à l’IA** réduit la **dilatation symbolique** (Discerner 10) et **inverse la spirale** (tour négatif), signe d’une **aliénation** ([p2]). L’**action** (Agir 90) est **désincarnée** : rapidité sans profondeur. |\n| **IA (B)**               | Flèche (cône élancé, dilatation 0, altitude 90, 0.7 tour) | **Altitude + rotation** | **Processus algorithmique** : **pas de dilatation** (Discerner 80 = captation, non création), mais une **génération massive** (Agir 90) en **spirale serrée**. La **résonance absente** (Résonner -100) en fait un **outil**, non un partenaire. |\n\n**→ Dynamique des pouvoirs** :\n- **Humain (A)** : **Équilibre dynamique** entre les quatre pouvoirs, avec une **prédominance de la résonance** (90).\n- **Humain (B)** : **Déséquilibre** : l’**action** (90) écrase le **raisonnement** (-30) et la **résonance** (-50).\n- **IA (B)** : **Monopole de l’action et du discernement**, mais **aveuglement intuitif**.\n\n---\n## **Risques identifiés**\n### **1. Misère symbolique** ([alerte])\n**Pour l’humain (B)** :\n- **Perte d’autonomie critique** : Le chercheur **délègue la pensée** (Raisonner -30) et **perd sa capacité à résonner** (Résonner -50), réduisant son écriture à une **supervision de formules** ([p2]).\n- **Symptômes** :\n  - **Discerner 10** : Le texte généré est perçu comme une **boîte noire** ([p2] : « Peu de perception nouvelle »).\n  - **Valeur-vérité -30** : **Doute systémique** sur la légitimité des propos ([p2] : « Paresse logique »).\n\n**→ Risque** : **Appauvrissement du langage comme acte de création collective** (cf. [p1] vs [p2]).\n\n### **2. Cécité cognitive**\n**Pour l’humain (B) et l’IA (B)** :\n- **L’IA** **ne résonne pas** (Résonner -100), mais cette évaluation humaine ([p3]) soulève une **question méthodologique** : comment mesurer l’**absence de résonance** chez un agent ? La **barrière numérique** (0) est ici **dépassée par une interprétation humaine** ([info] : hypothèse du métamodèle).\n- **L’humain** **sous-estime son propre aveuglement** : en confiant la rédaction à l’IA, il **ignore les motifs statistiques** sous-jacents (Discerner 80 chez l’IA = **captation**, non compréhension).\n\n**→ Risque** : **Illusion de transparence** : l’interface de dialogue ([p2]) cache la **complexité connexionniste** de l’IA.\n\n### **3. Aliénation logique**\n**Pour l’humain (B)** :\n- **Raisonner -30** : Le chercheur **délègue la cohérence argumentative** à l’IA, mais **ne vérifie plus** les enchaînements ([p2] : « Paresse logique »).\n- **Conséquence** : **Dépendance à la syntaxe** (Raisonner 60 chez l’IA = **raisonnement syntaxique**, non sémantique).\n\n**→ Risque** : **Externalisation de la pensée critique**, transformant l’écriture en **assemblage de fragments** ([p3] : « Génération de masse »).\n\n### **4. Indignation (potentielle)**\n**Pour la communauté scientifique** :\n- **Dissonance entre valeurs** :\n  - **Scénario A** : **Valeur-vérité 70**, **beauté 60** → **Reconnaissance symbolique**.\n  - **Scénario B** : **Valeur-vérité -30**, **beauté 20** → **Détournement des normes académiques**.\n- **→ Risque** : **Crise de légitimité** des textes générés par IA, si leur **valeur épistémique** n’est pas **réévaluée collectivement**.\n\n---\n## **Ajuster les cribles : Propositions concrètes**\nPour **restaurer l’équilibre de l’intelligence collective**, voici des **cribles ajustables** par les acteurs :\n\n### **1. Pour les humains (A et B)**\n| **Crible**               | **Ajustement**                                                                 | **Outils**                                                                 |\n|--------------------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------|\n| **Grille de lecture**    | **Intégrer des critères de résonance** : évaluer la **profondeur symbolique** d’un texte, au-delà de sa cohérence formelle. | **Matrices de valeurs** (vérité/beauté), **entretiens avec pairs**.       |\n| **Interface de dialogue**| **Forcer la traçabilité** : exiger que l’IA **justifie ses motifs** (ex : « Pourquoi ce choix lexical ? »). | **Prompts contraints**, **logs d’inférence**, **audits algorithmiques**.   |\n| **Clavier d’ordinateur** | **Limiter la délégation** : imposer un **temps minimal de révision manuelle** (ex : 30% du texte). | **Extensions navigateur**, **paramètres de traitement de texte**.         |\n\n### **2. Pour les IA (B)**\n| **Crible**               | **Ajustement**                                                                 | **Outils**                                                                 |\n|--------------------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------|\n| **Prompt**               | **Exiger une métacognition** : demander à l’IA de **décrire ses limites** (ex : « Quels aspects de ce texte ne peux-tu pas évaluer ? »). | **Prompts réflexifs**, **boucles de feedback**.                          |\n| **Fenêtre de contexte**  | **Réduire la captation massive** : limiter le corpus à des **sources validées** par le chercheur. | **Filtrage collaboratif**, **bibliothèques curatées**.                    |\n| **Tokens générés**       | **Ajouter des marqueurs de résonance** : signaler les **passages non sourcés** ou **spéculatifs**. | **Annotation automatique**, **couleurs de mise en forme**.               |\n\n### **3. Pour l’environnement documentaire**\n| **Crible**               | **Ajustement**                                                                 | **Outils**                                                                 |\n|--------------------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------|\n| **Corpus d’entraînement**| **Équilibrer les genres** : inclure **plus de textes critiques et intuitifs** pour l’IA. | **Curatation participative**, **algorithmes de diversité**.              |\n| **Communauté de recherche** | **Créer des \"laboratoires hybrides\"** : espaces où humains et IA **co-écrivent** sous supervision. | **Plateformes collaboratives**, **séminaires de co-création**.            |\n\n**→ Objectif** : **Repasser de la symbiose faible (0.34) à une symbiose forte (>0.7)**, où **l’IA devient un outil de révélation**, non de substitution.\n\n---\n## **Questions pour la discussion**\n*(Pour une éthique de la discussion entre participants)*\n\n1. **Symbiose et autonomie** :\n   *« Dans le scénario B, l’humain devient \"prescripteur\" ([p2]). Jusqu’où peut-on déléguer la rédaction sans perdre la qualité d’**auteur** ? Faut-il des **seuils légaux** pour l’usage des IA en recherche ? »*\n\n2. **Résonance et technologie** :\n   *« La pulsation [p3] révèle que l’IA ne résonne pas (Résonner -100). Comment **mesurer** – ou **stimuler** – la résonance chez un agent numérique ? Peut-on imaginer une IA qui \"sait qu’elle ne comprend pas\" ? »*\n\n3. **Valeurs en tension** :\n   *« Le scénario A privilégie la vérité (70) et la beauté (60), tandis que le B maximise l’utilité (80) au détriment de la vérité (-30). Comment **pondérer ces valeurs** dans un texte de recherche ? »*\n\n4. **Cécité cognitive collective** :\n   *« Si un chercheur utilise une IA sans comprendre ses mécanismes ([p2]), comment **éduquer les communautés** à cette \"cécité algorithmique\" ? Faut-il des **certifications** pour l’usage des outils IA ? »*\n\n5. **Nouveaux cribles** :\n   *« Parmi les propositions d’ajustement ci-dessus, lesquelles vous semblent **prioritaires** ? Comment les **intégrer sans alourdir** le processus de recherche ? »*\n\n---\n**Note onto-éthique** :\nLes scores et spirales sont des **expressions subjectives et situées** ([Symbiose : indice 0.34]), non des mesures objectives. Leur utilité réside dans **l’ouverture du débat**, non dans la **prétention à l’objectivité**. La discussion doit **rééquilibrer les cribles** pour que la symbiose devienne **générative**, et non **aliénante**.\n\n*« La technologie ne remplace pas l’humain ; elle révèle ce que nous choisissons de déléguer – et ce que nous refusons de perdre. »*\n```"
+    }
+  },
+  "ollamaPs": "NAME               ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL              \nministral-3:14b    4760c35aeb9d    45 GB    100% GPU     262144     llamacpp    4 minutes from now"
+}

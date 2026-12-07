@@ -1,0 +1,4 @@
+fournisseur;modele;corpus;temperature;tirage;existences;recouvrement_existences_ref;ecart_moyen_ref;accord_signe_ref;ecart_moyen_humain;accord_signe_humain;appels_ok;appels;schema_ok;schema_total;duree_s;tokens_par_s
+albert;openai/gpt-oss-120b;zotero-wrr3n6cs;0.2;1;13;0.71;11.4;0.93;;;9;9;9;9;108.4;201.0
+albert;openai/gpt-oss-120b;zotero-wrr3n6cs;0.2;2;12;0.66;8.4;0.93;;;9;9;9;9;114.1;197.7
+albert;openai/gpt-oss-120b;zotero-wrr3n6cs;0.2;3;12;0.60;12.0;0.88;;;9;9;9;9;114.8;178.7

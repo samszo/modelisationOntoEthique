@@ -9,7 +9,7 @@ import fs from "fs";
 import path from "path";
 import { articleDocuments, CACHE_DIR, zoteroDocuments } from "./inputs";
 
-const PROVIDERS: Record<string, string> = {
+export const PROVIDERS: Record<string, string> = {
   albert: "https://albert.api.etalab.gouv.fr/v1",
   ollama: "http://127.0.0.1:11434/v1",
   lmstudio: "http://127.0.0.1:1234/v1",
@@ -17,12 +17,12 @@ const PROVIDERS: Record<string, string> = {
 };
 
 const arg = (name: string, fallback = "") => { const i = process.argv.indexOf(`--${name}`); return i > 0 ? process.argv[i + 1] ?? fallback : fallback; };
-const RESULTS = path.resolve(__dirname, "results");
-const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const RESULTS = path.resolve(__dirname, "results");
+export const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-interface Spec { label: string; providerName: string; provider: string; model: string; file: string }
+export interface Spec { label: string; providerName: string; provider: string; model: string; file: string }
 
-function parseSpecs(list: string, corpus: string): Spec[] {
+export function parseSpecs(list: string, corpus: string): Spec[] {
   return list.split(",").map(s => s.trim()).filter(Boolean).map(s => {
     const i = s.indexOf(":");
     const providerName = s.slice(0, i), model = s.slice(i + 1);
@@ -34,7 +34,7 @@ function parseSpecs(list: string, corpus: string): Spec[] {
 }
 
 // état du modèle chargé par Ollama (moteur, mémoire, contexte), lu juste après sa passe
-function ollamaPs(model: string): string | undefined {
+export function ollamaPs(model: string): string | undefined {
   try {
     const out = execFileSync("ollama", ["ps"], { encoding: "utf-8" });
     const lines = out.trim().split("\n");
@@ -50,7 +50,7 @@ const tokens = (s: string) => new Set(slugify(s).split("-").filter(t => t.length
 function jaccard(a: Set<string>, b: Set<string>) { let n = 0; for (const t of a) if (b.has(t)) n++; return n / (a.size + b.size - n || 1); }
 
 // recouvrement de deux listes d'existences (nom + identifiant + description), appariement glouton, F1
-function overlap(found: any[], ref: any[], threshold = 0.2) {
+export function overlap(found: any[], ref: any[], threshold = 0.2) {
   if (!found.length || !ref.length) return null;
   const fa = found.map(e => tokens(`${e.name} ${e.id} ${e.description ?? ""}`)), ra = ref.map(e => tokens(`${e.name} ${e.id} ${e.description ?? ""}`));
   const pairs: [number, number, number][] = [];
@@ -64,7 +64,7 @@ function overlap(found: any[], ref: any[], threshold = 0.2) {
 }
 
 // notes par (document, existence, pouvoir ou valeur), moyennées quand plusieurs pulsations concernent la même existence
-function scores(run: any, existences: any[]): Map<string, number> {
+export function scores(run: any, existences: any[]): Map<string, number> {
   const ids = new Set(existences.map((e: any) => e.id));
   const resolve = (ref: string) => (ids.has(ref) ? ref : existences.find((e: any) => slugify(e.name) === slugify(ref) || slugify(e.id) === slugify(ref))?.id ?? null);
   const acc = new Map<string, number[]>();
@@ -82,7 +82,7 @@ function scores(run: any, existences: any[]): Map<string, number> {
 }
 
 // écart absolu moyen et accord de signe (zone neutre de ±10) sur les clés communes ; couverture : part des clés de référence notées
-function compare(found: Map<string, number>, ref: Map<string, number>) {
+export function compare(found: Map<string, number>, ref: Map<string, number>) {
   const keys = [...ref.keys()].filter(k => found.has(k));
   if (!keys.length) return null;
   const sign = (x: number) => (x > 10 ? 1 : x < -10 ? -1 : 0);
@@ -91,7 +91,7 @@ function compare(found: Map<string, number>, ref: Map<string, number>) {
   return { mae, agree, coverage: keys.length / ref.size };
 }
 
-function calls(run: any) {
+export function calls(run: any) {
   const list = [run?.stages?.existences?.call, ...(run?.stages?.pulsations?.documents ?? []).map((d: any) => d.call), run?.stages?.ada?.call].filter(Boolean);
   const ok = list.filter((c: any) => c.ok);
   const out = ok.reduce((n: number, c: any) => n + c.outputTokens, 0), ms = ok.reduce((n: number, c: any) => n + c.latencyMs, 0);
@@ -237,4 +237,4 @@ async function main() {
   console.log(`✅ Résultats : ${dir}`);
 }
 
-main().catch(e => { console.error("❌", (e as Error).message); process.exit(1); });
+if (require.main === module) main().catch(e => { console.error("❌", (e as Error).message); process.exit(1); });

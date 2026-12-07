@@ -7,7 +7,9 @@ import os from "os";
 import path from "path";
 import dotenv from "dotenv";
 
-const [inputFile, outFile, provider, modelId] = process.argv.slice(2);
+const [inputFile, outFile, provider, modelId, temperatureArg] = process.argv.slice(2);
+// température facultative (tirages du banc) ; sans elle, comme l'application, celle par défaut du modèle
+const temperature = temperatureArg ? Number(temperatureArg) : undefined;
 if (!inputFile || !outFile || !provider || !modelId) throw new Error("usage : runModel.ts <entrées> <sortie> <fournisseur> <modèle>");
 
 // connexions de l'application (.env.ontoethique surcharge .env), comme le serveur de l'interface
@@ -54,7 +56,7 @@ async function main() {
 
   const input = JSON.parse(fs.readFileSync(inputFile!, "utf-8"));
   const stages: string[] = input.stages ?? ["existences", "pulsations", "ada"];
-  const out: any = { provider: albert ? "albert" : provider, model: modelId, date: new Date().toISOString(), corpus: input.corpus, stages: {} };
+  const out: any = { provider: albert ? "albert" : provider, model: modelId, temperature: temperature ?? null, date: new Date().toISOString(), corpus: input.corpus, stages: {} };
   const save = () => fs.writeFileSync(outFile!, JSON.stringify(out, null, 2));
   const documents = input.documents;
   const example = articleExample("bench", config);
@@ -70,7 +72,7 @@ async function main() {
     const schema = P.existencesSchema(config);
     const started = Date.now();
     try {
-      const { object, usage } = await askAgent(existencesAgent, { model: modelId!, source: "bench existences", schema, prompt });
+      const { object, usage } = await askAgent(existencesAgent, { model: modelId!, source: "bench existences", schema, prompt, temperature });
       out.stages.existences = { call: callOf(started, usage, { schemaOk: schema.safeParse(object).success }), existences: object?.existences ?? [] };
     } catch (e) {
       out.stages.existences = { call: failed(started, e), existences: [] };
@@ -95,7 +97,7 @@ async function main() {
       const started = Date.now();
       try {
         const { object, usage } = await askAgent(affectsAgent, {
-          model: modelId!, source: "bench pulsations", schema, prompt: P.fillTemplate(AFFECTS_PROMPT, { ...common, document: P.formatDocument(a, i + 1, config) }),
+          model: modelId!, source: "bench pulsations", schema, temperature, prompt: P.fillTemplate(AFFECTS_PROMPT, { ...common, document: P.formatDocument(a, i + 1, config) }),
         });
         out.stages.pulsations.documents.push({ key: a.zoteroKey, call: callOf(started, usage, { schemaOk: schema.safeParse(object).success }), pulsations: object?.pulsations ?? [] });
       } catch (e) {
