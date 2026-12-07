@@ -69,7 +69,7 @@ export const defaultWorkflowConfig = {
     models: [
       { model: "openai/gpt-oss-120b", activeParamsB: 5.1, inputPricePerM: 0.15, outputPricePerM: 0.6 },
       { model: "ministral-3-8b-instruct-2512", activeParamsB: 8, inputPricePerM: 0.1, outputPricePerM: 0.1 },
-      { model: "mistralai/Mistral-Small-3.2-24B-Instruct-2506", activeParamsB: 24, inputPricePerM: 0.1, outputPricePerM: 0.3 },
+      { model: "openweight-medium", activeParamsB: 24, inputPricePerM: 0.1, outputPricePerM: 0.3 },
       { model: "BAAI/bge-m3", activeParamsB: 0.57, inputPricePerM: 0.01, outputPricePerM: 0 },
     ],
     // modèle absent de la liste

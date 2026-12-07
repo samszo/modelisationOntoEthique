@@ -21,7 +21,7 @@ export function estimateImpact(usage: UsageSummary, costs = workflowConfig.costs
   const byModel = new Map<string, ModelImpact>();
 
   for (const e of usage.entries) {
-    // identifiants comparés sans l'éditeur ni la ponctuation (alias d'Albert : « mistral-small-3-2-24b… »)
+    // identifiants comparés sans l'éditeur ni la ponctuation (alias d'Albert : « openweight-medium », « ministral-3-8b… »)
     const params = costs.models.find(m => normModel(m.model) === normModel(e.model));
     const p = params ?? costs.fallback;
     // joules par token = 2 × paramètres actifs / (opérations utiles par joule) × PUE
