@@ -22,6 +22,12 @@ const albert = /albert\.api\.etalab\.gouv\.fr/.test(provider);
 // la clé Albert n'est jamais envoyée à un autre serveur
 if (!albert) delete process.env.ALBERT_API_KEY;
 
+// serveur local : un grand modèle dense peut mettre plus de 5 minutes avant de répondre (délai par défaut de fetch)
+if (!albert) {
+  const { Agent, setGlobalDispatcher } = require("undici");
+  setGlobalDispatcher(new Agent({ headersTimeout: 0, bodyTimeout: 0 }));
+}
+
 // configurations propres au banc : fournisseur et modèle, aucune surcharge d'agent (textes par défaut)
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bench-onto-"));
 const models = { provider, analytics: modelId, fast: modelId };
