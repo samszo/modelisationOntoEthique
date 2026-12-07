@@ -5,6 +5,8 @@ import path from "path";
 import type { ZoteroArticle } from "../../src/tools/fetchZoteroData";
 
 export const CACHE_DIR = path.resolve(__dirname, "cache");
+// dossier des pièces jointes de Zotero sur ce poste (préférences Zotero → Avancé → Fichiers et dossiers)
+const ZOTERO_STORAGE = process.env.ZOTERO_STORAGE_DIR || path.join(process.env.HOME ?? "", "Zotero", "storage");
 
 const doc = (key: string, title: string, text: string, tags: string[] = []): ZoteroArticle => ({
   zoteroKey: key, parentKey: null, title, format: "text/plain", text, annotations: [], tags, images: [], accessed: null, collectionKeys: [],
@@ -31,7 +33,8 @@ Il ne ressent rien et ne fait aucun saut d'une essence à une autre : il ne rés
 ];
 
 // documents d'une collection Zotero, lus une seule fois puis mis en cache, au plus `max` (une pièce jointe par notice,
-// PDF de préférence) ; fichier absent du stockage Zotero : texte déjà extrait par l'application dans Omeka S.
+// PDF de préférence) ; fichier lu dans le dossier Zotero local, sinon le stockage en ligne, sinon le texte déjà extrait
+// par l'application dans Omeka S.
 // Lecture seule : contrairement à l'outil fetchZoteroData, rien n'est écrit dans Omeka S
 export async function zoteroDocuments(collection: string, max: number, group = process.env.ZOTERO_GROUP_ID): Promise<ZoteroArticle[]> {
   const file = path.join(CACHE_DIR, `zotero-${collection.replace(/[^\w-]/g, "_")}.json`);
@@ -63,8 +66,12 @@ export async function zoteroDocuments(collection: string, max: number, group = p
     const parent: any = parentKey ? byKey.get(parentKey) ?? (await zotero.item(parentKey).catch(() => null)) : null;
     try {
       let extracted: { text: string; annotations: any[] } | null = null, source = "ZOTERO";
+      // 1. dossier Zotero local du Mac (lecture seule), 2. stockage Zotero en ligne, 3. texte déjà extrait dans Omeka S
+      const local = path.join(ZOTERO_STORAGE, att.key, att.data.filename || "");
       try {
-        const x = await extractAttachment(await zotero.file(att.key), att.data.contentType || "", att.data.filename || att.key);
+        const buffer = att.data.filename && fs.existsSync(local) ? fs.readFileSync(local) : await zotero.file(att.key);
+        source = fs.existsSync(local) ? "ZOTERO LOCAL" : "ZOTERO";
+        const x = await extractAttachment(buffer, att.data.contentType || "", att.data.filename || att.key);
         extracted = { text: x.text, annotations: await zotero.annotations(att.key).catch(() => []) };
       } catch {
         extracted = await fromOmeka(att.key);
